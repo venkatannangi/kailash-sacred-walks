@@ -75,7 +75,37 @@ nav a[aria-current="page"]{color:var(--navy);border-bottom-color:var(--gold)}
 @media (max-width:760px){.pillars{grid-template-columns:1fr}}
 .pillars h3{border-top:2px solid var(--gold);padding-top:.8rem}
 .project{border-top:1px solid var(--line);padding-top:2rem;margin-top:2rem}
+.kicker{font-family:var(--serif);color:var(--gold);letter-spacing:.12em;text-transform:uppercase;font-size:.95rem;margin:0 0 .4rem}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:2rem 0 1.5rem;border-bottom:1px solid var(--line)}
+.tabs button{background:none;border:none;border-bottom:3px solid transparent;color:var(--ink-2);font:inherit;padding:.6rem .2rem;margin-right:1.2rem;cursor:pointer;text-align:left}
+.tabs button[aria-selected="true"]{color:var(--navy);border-bottom-color:var(--gold);font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin:1rem 0 2rem}
+@media (max-width:640px){.facts{grid-template-columns:1fr}}
+.facts div{border-top:2px solid var(--gold);padding-top:.6rem;color:var(--ink-2)}
+.facts b{display:block;font-family:var(--serif);font-size:1.6rem;font-weight:500;color:var(--navy)}
+.itin{list-style:none;margin:0;padding:0;max-width:860px}
+.day{display:grid;grid-template-columns:5rem 7.5rem 1fr;gap:1rem;padding:1.1rem 0;border-top:1px solid var(--line)}
+.day .dn{font-family:var(--serif);font-size:1.3rem;color:var(--navy);font-weight:600}
+.day .dd{color:var(--ink-2);font-size:.95rem;padding-top:.2rem}
+.day h4{margin:0 0 .25rem;font-family:var(--serif);font-size:1.25rem;font-weight:600;color:var(--navy)}
+.day p{margin:0}
+.day.key{background:linear-gradient(90deg,color-mix(in srgb,var(--gold) 12%,transparent),transparent 70%);border-left:3px solid var(--gold);padding-left:.8rem}
+@media (max-width:640px){.day{grid-template-columns:1fr;gap:.2rem}}
 .notice{background:var(--paper-2);border-left:4px solid var(--gold);padding:1.2rem 1.5rem;margin:2.5rem 0}
+fieldset{border:none;border-top:1px solid var(--line);margin:0;padding:2rem 0 1rem}
+legend{font-family:var(--serif);font-size:1.5rem;font-weight:600;color:var(--navy);padding:0 .6rem 0 0}
+legend span{display:inline-grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold);font-size:1rem;margin-right:.5rem;vertical-align:.15em}
+.screen{margin-top:1rem}
+.screen em{font-weight:400;color:var(--ink-2)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:640px){.row{grid-template-columns:1fr}}
+.q{font-weight:600;color:var(--navy);margin:1.2rem 0 .5rem}
+.opts{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.opts.col{flex-direction:column}
+label.opt{display:flex;gap:.55rem;align-items:flex-start;font-weight:400;color:var(--ink);margin:0;padding:.5rem .8rem;border:1px solid var(--line);border-radius:4px;cursor:pointer}
+label.opt:has(input:checked){border-color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,transparent)}
+label.opt input{display:inline;width:auto;margin:.25rem 0 0;accent-color:var(--gold);flex:none}
+.invalid{outline:2px solid #b3402a;outline-offset:2px}
 
 /* scripture */
 .verse{margin:2.5rem 0;padding:2rem 0;border-top:1px solid var(--line)}
@@ -137,6 +167,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap}
       <a href="#seva">Seva</a>
       <a href="#annadanam">Annadanam</a>
       <a href="#yatra">Kailash Yatra</a>
+      <a href="#yatra-2027">Yatra 2027</a>
       <a href="#projects">Our projects</a>
       <a href="#videos">Videos</a>
       <a href="#newsletter">Newsletter</a>
@@ -409,8 +440,103 @@ Arādhy asmā annam ity ācakṣate.</p>
       </div>
     </div>
     <div class="notice narrow">
-      <p style="margin:0"><strong>Yatra 2027.</strong> Dates, route and the day-by-day itinerary will be published here.</p>
+      <p style="margin:0"><strong>Yatra 2027.</strong> Dates, route and the full day-by-day itinerary are now up on the <a href="#yatra-2027">Yatra 2027 page</a>.</p>
     </div>
+  </div>
+</section>
+
+<!-- YATRA 2027 -->
+<section class="page" id="yatra-2027">
+  <div class="wrap">
+    <p class="kicker">Shivaya Nama</p>
+    <h2>Kailash Manasarovar Yatra 2027</h2>
+    <p class="lead narrow">Fifteen days, Kathmandu to Kathmandu, through the Nyalam route: darshan at Pashupatinath, parikrama of Manasarovar, and the three-day outer kora of Kailash over the Dolma La pass.</p>
+
+    <div class="tabs" role="tablist" aria-label="Itinerary by passport">
+      <button role="tab" aria-selected="true" aria-controls="it-world" id="tab-world">UK, Europe, Australia, Malaysia &amp; rest of the world</button>
+      <button role="tab" aria-selected="false" aria-controls="it-inus" id="tab-inus">India &amp; USA passport holders</button>
+    </div>
+
+    <div role="tabpanel" id="it-world" aria-labelledby="tab-world">
+      <div class="facts">
+        <div><b>6 – 20 June 2027</b>15 days</div>
+        <div><b>Nyalam route</b>Overland from Kathmandu</div>
+        <div><b>Start &amp; end</b>Kathmandu, Nepal</div>
+      </div>
+      <ol class="itin"><li class="day"><span class="dn">Day 1</span><span class="dd">Sun 6 June</span><div><h4>Kathmandu, Nepal</h4><p>Arrival of yatris. Airport pick-up and hotel check-in. All yatris to reach the hotel by 5.00 pm for the introductory meeting and to hand over passports for the Tibet permit and China visa application.</p></div></li><li class="day"><span class="dn">Day 2</span><span class="dd">Mon 7 June</span><div><h4>Kathmandu</h4><p>Puja, homa and Panchamrit aarti at Pashupatinath temple. Shopping and sightseeing.</p></div></li><li class="day"><span class="dn">Day 3</span><span class="dd">Tue 8 June</span><div><h4>Kathmandu to the border</h4><p>Drive towards the Nyalam border. Overnight at the border resort.</p></div></li><li class="day"><span class="dn">Day 4</span><span class="dd">Wed 9 June</span><div><h4>Nyalam</h4><p>Cross the Nepal–Tibet border into Tibet.</p></div></li><li class="day"><span class="dn">Day 5</span><span class="dd">Thu 10 June</span><div><h4>Nyalam</h4><p>Acclimatisation day.</p></div></li><li class="day"><span class="dn">Day 6</span><span class="dd">Fri 11 June</span><div><h4>Nyalam to Saga</h4><p>Travel. Rest and Saga town sightseeing.</p></div></li><li class="day key"><span class="dn">Day 7</span><span class="dd">Sat 12 June</span><div><h4>Saga to Manasarovar</h4><p>Travel to the holy lake. Manasarovar parikrama.</p></div></li><li class="day"><span class="dn">Day 8</span><span class="dd">Sun 13 June</span><div><h4>Manasarovar to Darchen</h4><p>Prayers at Manasarovar. Rest at Darchen.</p></div></li><li class="day key"><span class="dn">Day 9</span><span class="dd">Mon 14 June</span><div><h4>Darchen to Yam Dwar to Dirapuk</h4><p>Outer parikrama, day 1. The kora begins at Yam Dwar.</p></div></li><li class="day key"><span class="dn">Day 10</span><span class="dd">Tue 15 June</span><div><h4>Dirapuk to Zuthulpuk</h4><p>Outer parikrama, day 2, over the Dolma La pass.</p></div></li><li class="day key"><span class="dn">Day 11</span><span class="dd">Wed 16 June</span><div><h4>Zuthulpuk to Darchen</h4><p>Outer parikrama, day 3. After lunch, visit to Ashtapad (subject to approval).</p></div></li><li class="day"><span class="dn">Day 12</span><span class="dd">Thu 17 June</span><div><h4>Darchen to Saga</h4><p>Drive back.</p></div></li><li class="day"><span class="dn">Day 13</span><span class="dd">Fri 18 June</span><div><h4>Saga to Nyalam</h4><p>Drive back.</p></div></li><li class="day"><span class="dn">Day 14</span><span class="dd">Sat 19 June</span><div><h4>Nyalam to Kathmandu</h4><p>Cross the Tibet–Nepal border and drive to Kathmandu.</p></div></li><li class="day"><span class="dn">Day 15</span><span class="dd">Sun 20 June</span><div><h4>Kathmandu</h4><p>Free and easy. Farewell lunch or dinner. Late check-out until 6 pm, then airport drop-off and departure.</p></div></li></ol>
+      <p class="small">Days marked in gold are the heart of the yatra: Manasarovar and the outer parikrama of Kailash. Highest point: Dolma La pass, about 5,600 m.</p>
+    </div>
+
+    <div role="tabpanel" id="it-inus" aria-labelledby="tab-inus" hidden>
+      <div class="notice narrow" style="margin-top:1.5rem">
+        <p><strong>Dates for Indian and US passport holders will be slightly different.</strong> China applies different visa rules to these passports, so the Kathmandu arrival and border days shift. The sacred part of the journey — Pashupatinath, Manasarovar and the three-day outer parikrama — remains the same.</p>
+        <p style="margin:0">The exact dates will be published here. If you hold an Indian or US passport, register your interest now and we will confirm your dates personally.</p>
+      </div>
+    </div>
+
+    <div class="narrow" style="margin-top:3.5rem">
+      <h3>Before you register</h3>
+      <p>This is a yatra, not a tour. Kailash Sacred Walks Foundation is a non-profit; the total cost is shared equally among the yatris who travel. Because we walk as one group with one intention, every registration is screened and we speak with each devotee before a place is confirmed. There are no right answers below. We simply want to know you.</p>
+    </div>
+
+    <form id="reg-2027" class="screen narrow" novalidate>
+      <fieldset>
+        <legend><span>1</span> About you</legend>
+        <label>Full name<input name="Name" type="text" required autocomplete="name"></label>
+        <div class="row">
+          <label>Age<input name="Age" type="number" min="12" max="90" required></label>
+          <label>Country you live in<input name="Country" type="text" required autocomplete="country-name"></label>
+        </div>
+        <div class="row">
+          <label>Phone / WhatsApp (with country code)<input name="Phone" type="tel" required autocomplete="tel"></label>
+          <label>Email<input name="Email" type="email" required autocomplete="email"></label>
+        </div>
+        <p class="q">Passport you will travel on</p>
+        <div class="opts"><label class="opt"><input type="radio" name="Passport" value="UK / Europe"> UK / Europe</label><label class="opt"><input type="radio" name="Passport" value="Australia"> Australia</label><label class="opt"><input type="radio" name="Passport" value="Malaysia"> Malaysia</label><label class="opt"><input type="radio" name="Passport" value="India"> India</label><label class="opt"><input type="radio" name="Passport" value="USA"> USA</label><label class="opt"><input type="radio" name="Passport" value="Other"> Other</label></div>
+        <p class="small">Indian and US passport holders travel on slightly different dates.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend><span>2</span> Your spiritual path</legend>
+        <label>Why do you want to go to Kailash?<textarea name="Why Kailash" rows="5" required></textarea></label>
+        <p class="q">What is your regular spiritual practice? <em>(tick all that apply)</em></p>
+        <div class="opts"><label class="opt"><input type="checkbox" name="Practice" value="Japa / nama smarana"> Japa / nama smarana</label><label class="opt"><input type="checkbox" name="Practice" value="Meditation / dhyana"> Meditation / dhyana</label><label class="opt"><input type="checkbox" name="Practice" value="Daily pooja"> Daily pooja</label><label class="opt"><input type="checkbox" name="Practice" value="Yoga / pranayama"> Yoga / pranayama</label><label class="opt"><input type="checkbox" name="Practice" value="Scripture study"> Scripture study</label><label class="opt"><input type="checkbox" name="Practice" value="Bhajan / kirtan"> Bhajan / kirtan</label><label class="opt"><input type="checkbox" name="Practice" value="Seva"> Seva</label><label class="opt"><input type="checkbox" name="Practice" value="Other"> Other</label></div>
+        <label>How long have you been on a spiritual path, and who or what guides you? <em>(a guru, a tradition, a deity, a teaching)</em><textarea name="Spiritual path" rows="3" required></textarea></label>
+        <label>Tell us about any seva you have done or do now.<textarea name="Seva" rows="3"></textarea></label>
+        <label>What does Mahadev mean to you?<textarea name="Mahadev" rows="3" required></textarea></label>
+      </fieldset>
+
+      <fieldset>
+        <legend><span>3</span> Walking together</legend>
+        <p class="q">Have you been on a pilgrimage or yatra before?</p>
+        <div class="opts"><label class="opt"><input type="checkbox" name="Previous yatra" value="Kailash before"> Kailash before</label><label class="opt"><input type="checkbox" name="Previous yatra" value="Other Himalayan yatra (Amarnath, Char Dham etc.)"> Other Himalayan yatra (Amarnath, Char Dham etc.)</label><label class="opt"><input type="checkbox" name="Previous yatra" value="Other pilgrimage"> Other pilgrimage</label><label class="opt"><input type="checkbox" name="Previous yatra" value="This will be my first"> This will be my first</label></div>
+        <label>On a long yatra, plans change and the group must move as one. How do you respond when things do not go as expected?<textarea name="Adaptability" rows="3" required></textarea></label>
+        <p class="q">During the yatra I will: <em>(please tick each)</em></p>
+        <div class="opts col">
+          <label class="opt"><input type="checkbox" name="Commit" value="Follow the yatra discipline: satvik vegetarian food, no alcohol, smoking or intoxicants" required> Follow the yatra discipline: satvik vegetarian food, no alcohol, smoking or intoxicants</label>
+          <label class="opt"><input type="checkbox" name="Commit" value="Join the group prayers, pooja and satsang" required> Join the group prayers, pooja and satsang</label>
+          <label class="opt"><input type="checkbox" name="Commit" value="Follow the guidance of the yatra leaders and the medical team" required> Follow the guidance of the yatra leaders and the medical team</label>
+          <label class="opt"><input type="checkbox" name="Commit" value="Offer seva to fellow yatris and at the annadanam" required> Offer seva to fellow yatris and at the annadanam</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span>4</span> Health and readiness</legend>
+        <p class="q">The outer kora is three days of walking at 4,600–5,600 m. How would you describe your fitness today?</p>
+        <div class="opts"><label class="opt"><input type="radio" name="Fitness" value="I walk 10 km or more regularly"> I walk 10 km or more regularly</label><label class="opt"><input type="radio" name="Fitness" value="I walk a few km regularly"> I walk a few km regularly</label><label class="opt"><input type="radio" name="Fitness" value="I am starting to prepare"> I am starting to prepare</label></div>
+        <label>Any health conditions or medicines our medical team should know about? <em>(optional, kept confidential)</em><textarea name="Health" rows="3"></textarea></label>
+      </fieldset>
+
+      <fieldset>
+        <legend><span>5</span> Finally</legend>
+        <label>How did you hear about us? If a past yatri referred you, please name them.<input name="Referred by" type="text"></label>
+        <label class="opt"><input type="checkbox" name="Understood" value="Yes" required> I understand this is a non-profit yatra, the cost is shared equally among yatris, and my place is confirmed only after a conversation with the foundation.</label>
+      </fieldset>
+
+      <button class="btn" type="submit">Send my registration</button>
+      <p class="small" id="reg-2027-msg" role="status" aria-live="polite"></p>
+      <p class="small">Itinerary subject to Tibet permit approvals, weather and road conditions. Ashtapad visit subject to approval.</p>
+    </form>
   </div>
 </section>
 
@@ -538,7 +664,7 @@ Arādhy asmā annam ity ācakṣate.</p>
     else window.scrollTo(0,0);
   }
   window.addEventListener('hashchange', show); show();
-  var REG_EMAIL = 'info@example.org'; // replace with the foundation's email
+  var REG_EMAIL = 'kailashsacredwalk@gmail.com';
   var reg = document.getElementById('reg');
   reg.addEventListener('submit', function(e){
     e.preventDefault();
@@ -550,6 +676,31 @@ Arādhy asmā annam ity ācakṣate.</p>
     msg.textContent = 'Your email app should open with your registration. If it does not, send the same details to '+REG_EMAIL+'.';
   });
   btn.addEventListener('click', function(){ var o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
+
+  document.querySelectorAll('.tabs [role="tab"]').forEach(function(t){
+    t.addEventListener('click', function(){
+      t.parentNode.querySelectorAll('[role="tab"]').forEach(function(o){
+        var on = o === t; o.setAttribute('aria-selected', on);
+        document.getElementById(o.getAttribute('aria-controls')).hidden = !on;
+      });
+    });
+  });
+
+  var reg2027 = document.getElementById('reg-2027'), reg2027Msg = document.getElementById('reg-2027-msg');
+  reg2027.addEventListener('submit', function(e){
+    e.preventDefault();
+    reg2027.querySelectorAll('.invalid').forEach(function(x){ x.classList.remove('invalid'); });
+    var bad = [];
+    reg2027.querySelectorAll('input[required]:not([type=checkbox]),textarea[required]').forEach(function(x){ if(!x.value.trim()) bad.push(x); });
+    reg2027.querySelectorAll('input[type=checkbox][required]').forEach(function(x){ if(!x.checked) bad.push(x.closest('label')); });
+    ['Passport','Fitness'].forEach(function(n){ if(!reg2027.querySelector('input[name="'+n+'"]:checked')) bad.push(reg2027.querySelector('input[name="'+n+'"]').closest('.opts')); });
+    if(bad.length){ bad.forEach(function(x){ x.classList.add('invalid'); }); bad[0].scrollIntoView({block:'center'}); reg2027Msg.textContent = 'Please complete the highlighted questions.'; return; }
+    var f = new FormData(reg2027), out = {}, order = [];
+    f.forEach(function(v,k){ if(!out[k]){ out[k]=[]; order.push(k); } out[k].push(v); });
+    var body = 'Kailash Yatra 2027: registration of interest\n\n'+order.map(function(k){ return k+':\n'+out[k].join('\n- ')+'\n'; }).join('\n')+'\nShivaya Nama';
+    location.href = 'mailto:'+REG_EMAIL+'?subject='+encodeURIComponent('Yatra 2027 registration: '+out['Name'][0])+'&body='+encodeURIComponent(body);
+    reg2027Msg.textContent = 'Your email app should open with your answers. If it does not, please contact us at '+REG_EMAIL+'.';
+  });
 
   var toast = document.querySelector('.toast'); var t;
   function say(m){ toast.textContent = m; toast.classList.add('show'); clearTimeout(t); t = setTimeout(function(){ toast.classList.remove('show'); }, 2200); }
