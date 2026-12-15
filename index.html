@@ -107,6 +107,26 @@ label.opt:has(input:checked){border-color:var(--gold);background:color-mix(in sr
 label.opt input{display:inline;width:auto;margin:.25rem 0 0;accent-color:var(--gold);flex:none}
 .invalid{outline:2px solid #b3402a;outline-offset:2px}
 
+/* yatra 2027 banner (home page only; always dark, so colours are fixed) */
+.promo{position:relative;overflow:hidden;display:grid;grid-template-columns:1.6fr 1fr;gap:2.5rem;margin-top:2.2rem;padding:2.6rem;border-radius:6px;background:#16233a;color:#ece7db}
+.promo::after{content:"";position:absolute;top:-60px;right:-60px;width:262px;height:262px;border:1.5px solid #d3a64a;border-radius:50%;opacity:.35;pointer-events:none}
+.promo .kicker{font-family:var(--sans);font-weight:600;font-size:.85rem;color:#d3a64a}
+.promo h2{color:#fff;margin-bottom:.3em}
+.promo .facts{gap:1.2rem;margin:1.5rem 0 1.2rem}
+.promo .facts div{border-top-color:#d3a64a;color:#c3beb2;font-size:.92rem}
+.promo .facts b{color:#fff}
+.promo .small{color:#c3beb2}
+.promo-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.2rem}
+.promo .btn{background:#d3a64a;color:#111;border:1px solid #d3a64a}
+.promo .btn.quiet{background:transparent;color:#f3e6c4;border-color:#a9a698}
+.countdown{border:1px solid rgba(211,166,74,.5);border-radius:6px;padding:1.4rem 1rem;margin-bottom:1.4rem;text-align:center;color:#c3beb2;font-size:.95rem}
+.countdown[hidden]{display:none}
+.countdown b{display:block;font-family:var(--serif);font-size:3rem;line-height:1;font-weight:500;color:#d3a64a}
+.route{list-style:none;margin:0;padding:0;border-left:2px dotted rgba(211,166,74,.6)}
+.route li{position:relative;padding:.25rem 0 .25rem 1.1rem;font-size:.95rem}
+.route li::before{content:"";position:absolute;left:-6px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#d3a64a}
+@media (max-width:820px){.promo{grid-template-columns:1fr;gap:2rem;padding:1.8rem 1.4rem} .promo::after{display:none}}
+
 /* scripture */
 .verse{margin:2.5rem 0;padding:2rem 0;border-top:1px solid var(--line)}
 .verse .orig{font-size:1.5rem;line-height:1.8;color:var(--navy);margin:0 0 1rem;white-space:pre-line}
@@ -160,38 +180,68 @@ footer .wrap{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap}
 <body>
 <header>
   <div class="wrap bar">
-    <a class="brand" href="#home"><img src="images/logo-small.png" alt="">KAILASH SACRED WALKS</a>
+    <a class="brand" href="index.html"><img src="images/logo-small.png" alt="">KAILASH SACRED WALKS</a>
     <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav">
-      <a href="#home">Home</a>
-      <a href="#seva">Seva</a>
-      <a href="#annadanam">Annadanam</a>
-      <a href="#yatra">Kailash Yatra</a>
-      <a href="#yatra-2027">Yatra 2027</a>
-      <a href="#projects">Our projects</a>
-      <a href="#videos">Videos</a>
-      <a href="#newsletter">Newsletter</a>
-      <a href="#donate">Donate</a>
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="seva.html">Seva</a>
+      <a href="annadanam.html">Annadanam</a>
+      <a href="yatra.html">Kailash Yatra</a>
+      <a href="yatra-2027.html">Yatra 2027</a>
+      <a href="projects.html">Our projects</a>
+      <a href="videos.html">Videos</a>
+      <a href="newsletter.html">Newsletter</a>
+      <a href="donate.html">Donate</a>
     </nav>
   </div>
 </header>
 
 <main>
-
-<!-- HOME -->
-<section class="page" id="home">
+<section class="page active" id="home">
   <div class="wrap hero">
     <img src="images/logo.png" alt="Kailash Sacred Walks Foundation">
     <h1>Seva is devotion.<br>Through seva we reach Mahadev.</h1>
     <p class="lead">Kailash Sacred Walks Foundation was formed by Shiva devotees. We do not put our names to it. Everything here is Mahadev's adesh and his blessing; we are only the hands.</p>
-    <a class="btn" href="#donate">Support the seva</a> &nbsp; <a class="btn quiet" href="#yatra">Walk with us to Kailash</a>
+    <a class="btn" href="donate.html">Support the seva</a> &nbsp; <a class="btn quiet" href="yatra.html">Walk with us to Kailash</a>
+  </div>
+  <div class="wrap">
+    <section class="promo" aria-labelledby="promo-title">
+      <div>
+        <p class="kicker">Registrations open &middot; Yatra 2027</p>
+        <h2 id="promo-title">Walk around Kailash with us in June 2027</h2>
+        <p>Fifteen days from Kathmandu: puja, homa and Panchamrit aarti at Pashupatinath, parikrama of holy Manasarovar, and the three-day outer kora of Mount Kailash over the Dolma La pass, with annadanam at Yam Dwar.</p>
+        <div class="facts">
+          <div><b>6 – 20 June</b>UK, Europe, Australia, Malaysia &amp; rest of the world</div>
+          <div><b>15 days</b>Kathmandu to Kathmandu, Nyalam route</div>
+          <div><b>Non-profit</b>Cost shared equally among yatris</div>
+        </div>
+        <p class="small">Indian and US passport holders: slightly different dates, confirmed on registration.</p>
+        <div class="promo-actions">
+          <a class="btn" href="yatra-2027.html#register">Register your interest</a>
+          <a class="btn quiet" href="yatra-2027.html#itinerary">See the day-by-day itinerary</a>
+        </div>
+      </div>
+      <div>
+        <div class="countdown" id="countdown" hidden><b></b><span></span></div>
+        <ol class="route" aria-label="Route">
+          <li>Kathmandu &middot; Pashupatinath</li>
+          <li>Nyalam &middot; acclimatisation</li>
+          <li>Saga</li>
+          <li>Manasarovar parikrama</li>
+          <li>Darchen &middot; Yam Dwar</li>
+          <li>Dirapuk</li>
+          <li>Dolma La &middot; 5,600 m</li>
+          <li>Zuthulpuk &middot; Darchen</li>
+        </ol>
+      </div>
+    </section>
   </div>
   <svg class="path" viewBox="0 0 360 40" aria-hidden="true"><path d="M2 32 C60 32 70 8 120 12 S180 34 230 28 S300 6 358 10" fill="none" stroke="var(--gold)" stroke-width="2"/></svg>
   <div class="wrap">
     <div class="pillars">
-      <div><h3>Annadanam</h3><p>Food for devotees at the feet of Shiva: at Kailash, where we were the first to carry it up, and at Pashupatinath in Nepal, Kasi and Thiruvannamalai. <a href="#annadanam">How we serve</a></p></div>
-      <div><h3>Sacred yatras</h3><p>Yatras to Kailash and Manasarovar organised by devotees who have walked the outer kora, the inner kora and stood at the North Face. Every year since 2023. <a href="#yatra">Our yatras</a></p></div>
-      <div><h3>Our projects</h3><p>Seva beyond the kitchens. Right now: Nepal flood relief, where our ground team is supporting selected families, one household at a time. <a href="#projects">Our projects</a></p></div>
+      <div><h3>Annadanam</h3><p>Food for devotees at the feet of Shiva: at Kailash, where we were the first to carry it up, and at Pashupatinath in Nepal, Kasi and Thiruvannamalai. <a href="annadanam.html">How we serve</a></p></div>
+      <div><h3>Sacred yatras</h3><p>Yatras to Kailash and Manasarovar organised by devotees who have walked the outer kora, the inner kora and stood at the North Face. Every year since 2023. <a href="yatra.html">Our yatras</a></p></div>
+      <div><h3>Our projects</h3><p>Seva beyond the kitchens. Right now: Nepal flood relief, where our ground team is supporting selected families, one household at a time. <a href="projects.html">Our projects</a></p></div>
     </div>
     <div class="notice narrow">
       <p style="margin:0"><strong>Why we began.</strong> On our own yatras to Kailash we saw promises made and not kept, and yatris left to manage on their own at the holiest place they would ever visit. We decided to step up and make sure the journey itself becomes a spiritual experience, one a yatri carries for the rest of their life. That is still the whole purpose.</p>
@@ -199,523 +249,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap}
     <p class="narrow">Our volunteers serve from India, Nepal, Malaysia, the United Kingdom, the United States and Australia. The foundation is incorporated in India.</p>
   </div>
 </section>
-
-<!-- SEVA -->
-<section class="page" id="seva">
-  <div class="wrap narrow">
-    <h2>Seva is the first duty of a devotee</h2>
-    <p class="lead">A Shiva devotee's foremost role is selfless service. Not service for merit, not service for a name, but service because the one being served is Shiva himself.</p>
-    <p>The saints of Tamil Shaivism said this eighteen hundred years ago, and the sutras of Kashmir Shaivism say it in another tongue. We keep these verses close. They are the reason the foundation exists.</p>
-
-    <h3 style="margin-top:3rem">From Tamil Shaiva literature</h3>
-
-    <article class="verse">
-      <p class="orig ta">அன்பும் சிவமும் இரண்டென்பர் அறிவிலார்
-அன்பே சிவமாவது ஆரும் அறிகிலார்
-அன்பே சிவமாவது ஆரும் அறிந்தபின்
-அன்பே சிவமாய் அமர்ந்திருந்தாரே</p>
-      <p class="tr">Anbum Sivamum irandenbar arivilaar
-Anbe Sivamaavadhu aarum arigilaar
-Anbe Sivamaavadhu aarum arindhapin
-Anbe Sivamaai amarndhirundhaare</p>
-      <p class="src">Thirumular, Thirumandiram (Tenth Thirumurai), verse 270</p>
-      <p class="meaning">The unknowing say that love and Shiva are two things. None of them know that love itself is Shiva. Once a person knows that love itself is Shiva, they remain seated as love, and so as Shiva.</p>
-      <p>Anbe Sivam. Every act of seva we do is an attempt to live this one line. When love is Shiva, feeding a stranger is worship.</p>
-    </article>
-
-    <article class="verse">
-      <p class="orig ta">யாவர்க்குமாம் இறைவற்கு ஒரு பச்சிலை
-யாவர்க்குமாம் பசுவுக்கு ஒரு வாயுறை
-யாவர்க்குமாம் உண்ணும்போது ஒரு கைப்பிடி
-யாவர்க்குமாம் பிறர்க்கு இன்னுரை தானே</p>
-      <p class="tr">Yaavarkkumaam iraivarku oru pachchilai
-Yaavarkkumaam pasuvukku oru vaayurai
-Yaavarkkumaam unnumpodhu oru kaippidi
-Yaavarkkumaam pirarkku innurai thaane</p>
-      <p class="src">Thirumular, Thirumandiram, verse 252</p>
-      <p class="meaning">Anyone can offer a single green leaf to the Lord. Anyone can offer a mouthful of grass to a cow. Anyone, when they sit to eat, can set aside a handful for another. Anyone can offer a kind word to a fellow being.</p>
-      <p>This is the verse behind our annadanam. Thirumular does not ask for grand offerings. He asks for a handful of rice at every meal. Multiply that handful across thousands of devotees and you have a kitchen at the foot of Kailash.</p>
-    </article>
-
-    <article class="verse">
-      <p class="orig ta">படமாடக் கோயில் பகவற்கு ஒன்று ஈயின்
-நடமாடக் கோயில் நம்பர்க்கு அங்கு ஆகா
-நடமாடக் கோயில் நம்பர்க்கு ஒன்று ஈயின்
-படமாடக் கோயில் பகவற்கு அது ஆமே</p>
-      <p class="tr">Padamaadak kovil Bhagavarku ondru eeyin
-Nadamaadak kovil Nambarku angu aagaa
-Nadamaadak kovil Nambarku ondru eeyin
-Padamaadak kovil Bhagavarku adhu aame</p>
-      <p class="src">Thirumular, Thirumandiram, verse 1857</p>
-      <p class="meaning">What is given to the Lord in the temple of stone does not reach the Lord who lives in the walking temple. But what is given to the Lord in the walking temple, the living human being, reaches the Lord in the temple of stone as well.</p>
-      <p>The devotee walking the kora with bleeding feet, the child on the roadside in Nepal, the pilgrim at Pashupatinath: each is the walking temple. Serving them is serving Shiva in both temples at once.</p>
-    </article>
-
-    <article class="verse">
-      <p class="orig ta">நமச்சிவாய வாஅழ்க நாதன் தாள் வாழ்க
-இமைப்பொழுதும் என் நெஞ்சில் நீங்காதான் தாள் வாழ்க</p>
-      <p class="tr">Namachivaaya vaazhga Naadhan thaal vaazhga
-Imaippozhudhum en nenjil neengaadhaan thaal vaazhga</p>
-      <p class="src">Manikkavasagar, Thiruvasagam, Sivapuranam, opening lines (Eighth Thirumurai)</p>
-      <p class="meaning">Hail the five letters, Shivaya Nama. Hail the feet of the Lord. Hail the feet of the One who does not leave my heart even for the blink of an eye.</p>
-      <p>These are the lines our yatris chant at Yam Dwar before the kora begins.</p>
-    </article>
-
-    <h3 style="margin-top:3.5rem">From the Taittiriya Upanishad</h3>
-    <p>The Bhrigu Valli of the Taittiriya Upanishad is the oldest teaching we know on annadanam. The sage Bhrigu is sent by his father Varuna to know Brahman, and the first thing he finds is food.</p>
-
-    <article class="verse">
-      <p class="orig sa">अन्नं ब्रह्मेति व्यजानात्।
-अन्नाद्ध्येव खल्विमानि भूतानि जायन्ते।
-अन्नेन जातानि जीवन्ति।
-अन्नं प्रयन्त्यभिसंविशन्तीति।</p>
-      <p class="tr">Annaṁ brahmeti vyajānāt.
-Annād dhy eva khalv imāni bhūtāni jāyante.
-Annena jātāni jīvanti.
-Annaṁ prayanty abhisaṁviśantīti.</p>
-      <p class="src">Taittiriya Upanishad, Bhrigu Valli 3.2</p>
-      <p class="meaning">He knew that food is Brahman. From food alone all beings are born; by food, once born, they live; and into food they return at the end.</p>
-      <p>When we put a plate in front of a devotee, we are not handing over a thing. We are handing over Brahman.</p>
-    </article>
-
-    <article class="verse">
-      <p class="orig sa">अन्नं न निन्द्यात्। तद्व्रतम्।</p>
-      <p class="tr">Annaṁ na nindyāt. Tad vratam.</p>
-      <p class="src">Taittiriya Upanishad, Bhrigu Valli 3.7</p>
-      <p class="meaning">Do not speak ill of food. That is the vow.</p>
-    </article>
-
-    <article class="verse">
-      <p class="orig sa">अन्नं बहु कुर्वीत। तद्व्रतम्।</p>
-      <p class="tr">Annaṁ bahu kurvīta. Tad vratam.</p>
-      <p class="src">Taittiriya Upanishad, Bhrigu Valli 3.9</p>
-      <p class="meaning">Make food plentiful. That is the vow.</p>
-      <p>The Upanishad does not say feed yourself well. It says multiply food, so that there is enough for everyone who comes.</p>
-    </article>
-
-    <article class="verse">
-      <p class="orig sa">न कञ्चन वसतौ प्रत्याचक्षीत। तद्व्रतम्।
-तस्माद्यया कया च विधया बह्वन्नं प्राप्नुयात्।
-अराध्यस्मा अन्नमित्याचक्षते।</p>
-      <p class="tr">Na kañcana vasatau pratyācakṣīta. Tad vratam.
-Tasmād yayā kayā ca vidhayā bahv annaṁ prāpnuyāt.
-Arādhy asmā annam ity ācakṣate.</p>
-      <p class="src">Taittiriya Upanishad, Bhrigu Valli 3.10</p>
-      <p class="meaning">Turn no one away from your dwelling. That is the vow. Therefore, by whatever means, gather food in plenty, and let it be said of you: food is ready here.</p>
-      <p>This is the vow we have taken at Yam Dwar, at Pashupatinath, at Kasi and at Thiruvannamalai. No devotee turned away. Food is ready here.</p>
-    </article>
-
-    <h3 style="margin-top:3.5rem">From the Shiva Sutras of Vasugupta</h3>
-    <p>The Shiva Sutras were revealed to the sage Vasugupta in Kashmir in the ninth century. They are short, and each one opens like a door.</p>
-
-    <article class="verse">
-      <p class="orig sa">चैतन्यमात्मा</p>
-      <p class="tr">Caitanyam ātmā</p>
-      <p class="src">Shiva Sutra 1.1</p>
-      <p class="meaning">Consciousness is the Self.</p>
-      <p>The same awareness looks out of every pair of eyes we serve. There is no one who is not Shiva.</p>
-    </article>
-
-    <article class="verse">
-      <p class="orig sa">विस्मयो योगभूमिकाः</p>
-      <p class="tr">Vismayo yoga-bhūmikāḥ</p>
-      <p class="src">Shiva Sutra 1.12</p>
-      <p class="meaning">Wonder is the stage of yoga.</p>
-      <p>Anyone who has seen the North Face of Kailash at dawn knows what this sutra means. We organise yatras so that the wonder is not lost to poor planning.</p>
-    </article>
-
-    <article class="verse">
-      <p class="orig sa">लोकानन्दः समाधिसुखम्</p>
-      <p class="tr">Lokānandaḥ samādhi-sukham</p>
-      <p class="src">Shiva Sutra 1.18</p>
-      <p class="meaning">The bliss of the world is the joy of samadhi.</p>
-      <p>The joy of a devotee eating a hot meal at Yam Dwar is not separate from the joy of the yogi. Seva makes the world itself the seat of samadhi.</p>
-    </article>
-
-    <article class="verse">
-      <p class="orig sa">शरीरवृत्तिर्व्रतम्</p>
-      <p class="tr">Śarīra-vṛttir vratam</p>
-      <p class="src">Shiva Sutra 3.26</p>
-      <p class="meaning">The activity of the body is the vow.</p>
-      <p>For the one who knows, there is no separate ritual. Cooking, carrying, walking, handing out a raincoat: the body's ordinary work becomes the observance.</p>
-    </article>
-
-    <article class="verse">
-      <p class="orig sa">दानमात्मज्ञानम्</p>
-      <p class="tr">Dānam ātma-jñānam</p>
-      <p class="src">Shiva Sutra 3.28</p>
-      <p class="meaning">Giving is knowledge of the Self.</p>
-      <p>The last word on why we serve. To give is not a step toward realisation; giving is realisation.</p>
-    </article>
-  </div>
-</section>
-
-<!-- ANNADANAM -->
-<section class="page" id="annadanam">
-  <div class="wrap">
-    <h2>Annadanam at the feet of Shiva</h2>
-    <p class="lead narrow">Food given freely to devotees at the sacred sthalas of Shiva. We serve whenever the donations allow, as often as they allow, without a fixed calendar. When the offering comes, it goes straight to the plate.</p>
-
-    <div class="two" style="margin-top:2.5rem">
-      <div>
-        <h3>Kailash</h3>
-        <p>We were the first to take annadanam to Kailash itself. At Yam Dwar, the gateway where the kora begins, we serve food, chocolates and juice to yatris setting out on the parikrama, and to the Tibetan devotees who circle the mountain in full prostration.</p>
-        <p>For those performing sashtanga danda pradakshana we also carry up what their bodies need to survive the mountain: gloves, knee caps, protective gowns, shoes, beanie caps and raincoats, for adults and for children.</p>
-        <dl class="kit">
-          <dt>Food</dt><dd>Hot meals, chocolates, juice at Yam Dwar</dd>
-          <dt>Kit</dt><dd>Gloves, knee caps, gowns, shoes, beanies, raincoats</dd>
-          <dt>For whom</dt><dd>Yatris, and prostrating devotees of every age</dd>
-        </dl>
-      </div>
-      <div>
-        <h3>Pashupatinath, Nepal</h3>
-        <p>Annadanam for devotees at the Pashupatinath temple in Kathmandu, one of the great jyotirlinga-linked sthalas and the spiritual home of our Nepal team.</p>
-        <h3>Kasi</h3>
-        <p>Annadanam in Varanasi, where Shiva is Vishwanath and the city itself is his body.</p>
-        <h3>Thiruvannamalai</h3>
-        <p>Annadanam at Arunachala, the fire lingam, where devotees walk the girivalam around the hill.</p>
-        <p><a class="btn" href="#donate">Sponsor an annadanam</a></p>
-      </div>
-    </div>
-
-    <div class="gallery"><div>Kailash annadanam photo</div><div>Yam Dwar kitchen photo</div><div>Pashupatinath annadanam photo</div><div>Kasi annadanam photo</div><div>Thiruvannamalai annadanam photo</div><div>Kit distribution photo</div></div>
-
-    <div class="narrow" style="margin-top:3rem">
-      <h3>What is sashtanga danda pradakshana?</h3>
-      <p><em>Sashtanga</em> means eight limbs. <em>Danda</em> here is the danda namaskaram: lying down completely on the earth, the whole body surrendered, the fullest form of namaskaram there is. <em>Pradakshana</em> is the sacred circling of a holy place, keeping it on one's right. Together, the words describe the most demanding form of pilgrimage there is: circling the mountain not on foot, but with the whole body given to the ground the entire way.</p>
-      <p>The devotee stands, brings the palms together, then lies down in full namaskaram so that eight parts of the body touch the ground: the forehead, the chest, both palms, both knees and both feet. They stretch the arms forward and mark the ground where the fingertips reach. They rise, walk only to that mark, and lie down again. The 52-kilometre kora around Kailash is measured out one body-length at a time.</p>
-      <p>Walking, the kora takes a fit yatri three days. In prostration it takes three to four weeks, over the Drolma La pass at 5,600 metres, across scree, ice and streams, through snow and hail. Tibetan devotees, including families with children, perform the full parikrama this way. Their gloves wear through. Their knees split. Their aprons shred on the rock.</p>
-      <p>That is why we carry up gloves, knee caps, gowns, shoes, beanies and raincoats along with the food. We cannot walk their kora for them. We can make sure the mountain does not take their hands and knees before it gives them Shiva.</p>
-    </div>
-  </div>
-</section>
-
-<!-- YATRA -->
-<section class="page" id="yatra">
-  <div class="wrap">
-    <h2>Kailash Manasarovar Yatra</h2>
-    <p class="lead narrow">We organise the yatra so that the yatri can forget the organising. Our aim is one thing: that every yatri has the deepest experience of Kailash it is possible to have.</p>
-    <div class="two" style="margin-top:2rem">
-      <div>
-        <h3>What makes our yatras different</h3>
-        <p>Most groups complete the outer kora and return. We have, year after year, taken yatris beyond it:</p>
-        <p><strong>Charan Sparsh at the North Face.</strong> Climbing from Dirapuk to the foot of the North Face to touch the mountain itself.</p>
-        <p><strong>Nandi Parikrama, the inner kora.</strong> The circling of Nandi hill inside the outer kora, past the Saptarishi caves and Atmalingam, undertaken by very few.</p>
-        <p>Every yatra is led by devotees who have done these walks themselves, with a group medical custodian, and with annadanam at Yam Dwar built into the journey.</p>
-      </div>
-      <div>
-        <h3>Yatras we have completed</h3>
-        <div class="years">
-          <div class="year"><b>2023</b>Rasuwagadhi–Gyirong route</div>
-          <div class="year"><b>2024</b>Rasuwagadhi–Gyirong route</div>
-          <div class="year"><b>2025</b>Nyalam route</div>
-          <div class="year"><b>2026</b>Rasuwagadhi–Gyirong route</div>
-        </div>
-        <p>Both routes enter Tibet overland from Nepal, allowing gradual acclimatisation, and take yatris to Manasarovar, Rakshastal, Yam Dwar, Dirapuk, Drolma La, Zuthulpuk and Darchen.</p>
-      </div>
-    </div>
-
-    <h3 style="margin-top:2.5rem">Yatra 2026</h3>
-    <div class="gallery"><div>Manasarovar at dawn</div><div>Yam Dwar, group photo</div><div>North Face charan sparsh</div><div>Drolma La pass</div><div>Nandi Parikrama</div><div>Annadanam at Yam Dwar</div></div>
-    <p class="narrow" style="color:var(--ink-2)">Galleries for 2023, 2024 and 2025 follow the same layout. Photos to be added.</p>
-
-    <div class="two" style="margin-top:2.5rem">
-      <div>
-        <h3>Who the yatra is for</h3>
-        <p>We are not a travel agency. Kailash Sacred Walks Foundation is a non-profit, and the yatra is organised as seva. There is no margin: the total expense of the yatra is divided equally by the number of yatris who travel.</p>
-        <p>Because of that, we are clear about who we take. The yatra is for devotees who are spiritually inclined, who are going to Kailash for Mahadev and not for a holiday. Every registration is screened, and we speak to each yatri before confirming a place, so that like-minded people walk together and the group carries one intention.</p>
-        <p>If that is you, tell us about yourself below.</p>
-      </div>
-      <div>
-        <h3>Register your interest</h3>
-        <form id="reg" novalidate>
-          <label>Full name<input name="name" type="text" required autocomplete="name"></label>
-          <label>Age<input name="age" type="number" min="12" max="90" required></label>
-          <label>Phone number (with country code)<input name="phone" type="tel" required autocomplete="tel"></label>
-          <label>Why do you want to go to Kailash?<textarea name="why" rows="5" required></textarea></label>
-          <p class="small">On sending, your details open in your email app addressed to the foundation. We will call you to talk before confirming a place.</p>
-          <button class="btn" type="submit">Send my registration</button>
-          <p class="small" id="reg-msg" role="status"></p>
-        </form>
-      </div>
-    </div>
-    <div class="notice narrow">
-      <p style="margin:0"><strong>Yatra 2027.</strong> Dates, route and the full day-by-day itinerary are now up on the <a href="#yatra-2027">Yatra 2027 page</a>.</p>
-    </div>
-  </div>
-</section>
-
-<!-- YATRA 2027 -->
-<section class="page" id="yatra-2027">
-  <div class="wrap">
-    <p class="kicker">Shivaya Nama</p>
-    <h2>Kailash Manasarovar Yatra 2027</h2>
-    <p class="lead narrow">Fifteen days, Kathmandu to Kathmandu, through the Nyalam route: darshan at Pashupatinath, parikrama of Manasarovar, and the three-day outer kora of Kailash over the Dolma La pass.</p>
-
-    <div class="tabs" role="tablist" aria-label="Itinerary by passport">
-      <button role="tab" aria-selected="true" aria-controls="it-world" id="tab-world">UK, Europe, Australia, Malaysia &amp; rest of the world</button>
-      <button role="tab" aria-selected="false" aria-controls="it-inus" id="tab-inus">India &amp; USA passport holders</button>
-    </div>
-
-    <div role="tabpanel" id="it-world" aria-labelledby="tab-world">
-      <div class="facts">
-        <div><b>6 – 20 June 2027</b>15 days</div>
-        <div><b>Nyalam route</b>Overland from Kathmandu</div>
-        <div><b>Start &amp; end</b>Kathmandu, Nepal</div>
-      </div>
-      <ol class="itin"><li class="day"><span class="dn">Day 1</span><span class="dd">Sun 6 June</span><div><h4>Kathmandu, Nepal</h4><p>Arrival of yatris. Airport pick-up and hotel check-in. All yatris to reach the hotel by 5.00 pm for the introductory meeting and to hand over passports for the Tibet permit and China visa application.</p></div></li><li class="day"><span class="dn">Day 2</span><span class="dd">Mon 7 June</span><div><h4>Kathmandu</h4><p>Puja, homa and Panchamrit aarti at Pashupatinath temple. Shopping and sightseeing.</p></div></li><li class="day"><span class="dn">Day 3</span><span class="dd">Tue 8 June</span><div><h4>Kathmandu to the border</h4><p>Drive towards the Nyalam border. Overnight at the border resort.</p></div></li><li class="day"><span class="dn">Day 4</span><span class="dd">Wed 9 June</span><div><h4>Nyalam</h4><p>Cross the Nepal–Tibet border into Tibet.</p></div></li><li class="day"><span class="dn">Day 5</span><span class="dd">Thu 10 June</span><div><h4>Nyalam</h4><p>Acclimatisation day.</p></div></li><li class="day"><span class="dn">Day 6</span><span class="dd">Fri 11 June</span><div><h4>Nyalam to Saga</h4><p>Travel. Rest and Saga town sightseeing.</p></div></li><li class="day key"><span class="dn">Day 7</span><span class="dd">Sat 12 June</span><div><h4>Saga to Manasarovar</h4><p>Travel to the holy lake. Manasarovar parikrama.</p></div></li><li class="day"><span class="dn">Day 8</span><span class="dd">Sun 13 June</span><div><h4>Manasarovar to Darchen</h4><p>Prayers at Manasarovar. Rest at Darchen.</p></div></li><li class="day key"><span class="dn">Day 9</span><span class="dd">Mon 14 June</span><div><h4>Darchen to Yam Dwar to Dirapuk</h4><p>Outer parikrama, day 1. The kora begins at Yam Dwar.</p></div></li><li class="day key"><span class="dn">Day 10</span><span class="dd">Tue 15 June</span><div><h4>Dirapuk to Zuthulpuk</h4><p>Outer parikrama, day 2, over the Dolma La pass.</p></div></li><li class="day key"><span class="dn">Day 11</span><span class="dd">Wed 16 June</span><div><h4>Zuthulpuk to Darchen</h4><p>Outer parikrama, day 3. After lunch, visit to Ashtapad (subject to approval).</p></div></li><li class="day"><span class="dn">Day 12</span><span class="dd">Thu 17 June</span><div><h4>Darchen to Saga</h4><p>Drive back.</p></div></li><li class="day"><span class="dn">Day 13</span><span class="dd">Fri 18 June</span><div><h4>Saga to Nyalam</h4><p>Drive back.</p></div></li><li class="day"><span class="dn">Day 14</span><span class="dd">Sat 19 June</span><div><h4>Nyalam to Kathmandu</h4><p>Cross the Tibet–Nepal border and drive to Kathmandu.</p></div></li><li class="day"><span class="dn">Day 15</span><span class="dd">Sun 20 June</span><div><h4>Kathmandu</h4><p>Free and easy. Farewell lunch or dinner. Late check-out until 6 pm, then airport drop-off and departure.</p></div></li></ol>
-      <p class="small">Days marked in gold are the heart of the yatra: Manasarovar and the outer parikrama of Kailash. Highest point: Dolma La pass, about 5,600 m.</p>
-    </div>
-
-    <div role="tabpanel" id="it-inus" aria-labelledby="tab-inus" hidden>
-      <div class="notice narrow" style="margin-top:1.5rem">
-        <p><strong>Dates for Indian and US passport holders will be slightly different.</strong> China applies different visa rules to these passports, so the Kathmandu arrival and border days shift. The sacred part of the journey — Pashupatinath, Manasarovar and the three-day outer parikrama — remains the same.</p>
-        <p style="margin:0">The exact dates will be published here. If you hold an Indian or US passport, register your interest now and we will confirm your dates personally.</p>
-      </div>
-    </div>
-
-    <div class="narrow" style="margin-top:3.5rem">
-      <h3>Before you register</h3>
-      <p>This is a yatra, not a tour. Kailash Sacred Walks Foundation is a non-profit; the total cost is shared equally among the yatris who travel. Because we walk as one group with one intention, every registration is screened and we speak with each devotee before a place is confirmed. There are no right answers below. We simply want to know you.</p>
-    </div>
-
-    <form id="reg-2027" class="screen narrow" novalidate>
-      <fieldset>
-        <legend><span>1</span> About you</legend>
-        <label>Full name<input name="Name" type="text" required autocomplete="name"></label>
-        <div class="row">
-          <label>Age<input name="Age" type="number" min="12" max="90" required></label>
-          <label>Country you live in<input name="Country" type="text" required autocomplete="country-name"></label>
-        </div>
-        <div class="row">
-          <label>Phone / WhatsApp (with country code)<input name="Phone" type="tel" required autocomplete="tel"></label>
-          <label>Email<input name="Email" type="email" required autocomplete="email"></label>
-        </div>
-        <p class="q">Passport you will travel on</p>
-        <div class="opts"><label class="opt"><input type="radio" name="Passport" value="UK / Europe"> UK / Europe</label><label class="opt"><input type="radio" name="Passport" value="Australia"> Australia</label><label class="opt"><input type="radio" name="Passport" value="Malaysia"> Malaysia</label><label class="opt"><input type="radio" name="Passport" value="India"> India</label><label class="opt"><input type="radio" name="Passport" value="USA"> USA</label><label class="opt"><input type="radio" name="Passport" value="Other"> Other</label></div>
-        <p class="small">Indian and US passport holders travel on slightly different dates.</p>
-      </fieldset>
-
-      <fieldset>
-        <legend><span>2</span> Your spiritual path</legend>
-        <label>Why do you want to go to Kailash?<textarea name="Why Kailash" rows="5" required></textarea></label>
-        <p class="q">What is your regular spiritual practice? <em>(tick all that apply)</em></p>
-        <div class="opts"><label class="opt"><input type="checkbox" name="Practice" value="Japa / nama smarana"> Japa / nama smarana</label><label class="opt"><input type="checkbox" name="Practice" value="Meditation / dhyana"> Meditation / dhyana</label><label class="opt"><input type="checkbox" name="Practice" value="Daily pooja"> Daily pooja</label><label class="opt"><input type="checkbox" name="Practice" value="Yoga / pranayama"> Yoga / pranayama</label><label class="opt"><input type="checkbox" name="Practice" value="Scripture study"> Scripture study</label><label class="opt"><input type="checkbox" name="Practice" value="Bhajan / kirtan"> Bhajan / kirtan</label><label class="opt"><input type="checkbox" name="Practice" value="Seva"> Seva</label><label class="opt"><input type="checkbox" name="Practice" value="Other"> Other</label></div>
-        <label>How long have you been on a spiritual path, and who or what guides you? <em>(a guru, a tradition, a deity, a teaching)</em><textarea name="Spiritual path" rows="3" required></textarea></label>
-        <label>Tell us about any seva you have done or do now.<textarea name="Seva" rows="3"></textarea></label>
-        <label>What does Mahadev mean to you?<textarea name="Mahadev" rows="3" required></textarea></label>
-      </fieldset>
-
-      <fieldset>
-        <legend><span>3</span> Walking together</legend>
-        <p class="q">Have you been on a pilgrimage or yatra before?</p>
-        <div class="opts"><label class="opt"><input type="checkbox" name="Previous yatra" value="Kailash before"> Kailash before</label><label class="opt"><input type="checkbox" name="Previous yatra" value="Other Himalayan yatra (Amarnath, Char Dham etc.)"> Other Himalayan yatra (Amarnath, Char Dham etc.)</label><label class="opt"><input type="checkbox" name="Previous yatra" value="Other pilgrimage"> Other pilgrimage</label><label class="opt"><input type="checkbox" name="Previous yatra" value="This will be my first"> This will be my first</label></div>
-        <label>On a long yatra, plans change and the group must move as one. How do you respond when things do not go as expected?<textarea name="Adaptability" rows="3" required></textarea></label>
-        <p class="q">During the yatra I will: <em>(please tick each)</em></p>
-        <div class="opts col">
-          <label class="opt"><input type="checkbox" name="Commit" value="Follow the yatra discipline: satvik vegetarian food, no alcohol, smoking or intoxicants" required> Follow the yatra discipline: satvik vegetarian food, no alcohol, smoking or intoxicants</label>
-          <label class="opt"><input type="checkbox" name="Commit" value="Join the group prayers, pooja and satsang" required> Join the group prayers, pooja and satsang</label>
-          <label class="opt"><input type="checkbox" name="Commit" value="Follow the guidance of the yatra leaders and the medical team" required> Follow the guidance of the yatra leaders and the medical team</label>
-          <label class="opt"><input type="checkbox" name="Commit" value="Offer seva to fellow yatris and at the annadanam" required> Offer seva to fellow yatris and at the annadanam</label>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend><span>4</span> Health and readiness</legend>
-        <p class="q">The outer kora is three days of walking at 4,600–5,600 m. How would you describe your fitness today?</p>
-        <div class="opts"><label class="opt"><input type="radio" name="Fitness" value="I walk 10 km or more regularly"> I walk 10 km or more regularly</label><label class="opt"><input type="radio" name="Fitness" value="I walk a few km regularly"> I walk a few km regularly</label><label class="opt"><input type="radio" name="Fitness" value="I am starting to prepare"> I am starting to prepare</label></div>
-        <label>Any health conditions or medicines our medical team should know about? <em>(optional, kept confidential)</em><textarea name="Health" rows="3"></textarea></label>
-      </fieldset>
-
-      <fieldset>
-        <legend><span>5</span> Finally</legend>
-        <label>How did you hear about us? If a past yatri referred you, please name them.<input name="Referred by" type="text"></label>
-        <label class="opt"><input type="checkbox" name="Understood" value="Yes" required> I understand this is a non-profit yatra, the cost is shared equally among yatris, and my place is confirmed only after a conversation with the foundation.</label>
-      </fieldset>
-
-      <button class="btn" type="submit">Send my registration</button>
-      <p class="small" id="reg-2027-msg" role="status" aria-live="polite"></p>
-      <p class="small">Itinerary subject to Tibet permit approvals, weather and road conditions. Ashtapad visit subject to approval.</p>
-    </form>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section class="page" id="projects">
-  <div class="wrap narrow">
-    <h2>Our projects</h2>
-    <p class="lead">Seva does not stop at the temple gate. When a need appears where Shiva's devotees are, the foundation turns toward it. These are the projects beyond the kitchens and the yatras.</p>
-
-    <article class="project" id="nepal">
-      <h3>Nepal flood relief</h3>
-      <p><em>Ongoing</em></p>
-      <p>Nepal is the home of Pashupatinath and the gateway to Kailash. When the floods struck, the seva turned toward the families who had lost everything.</p>
-      <p>We did not arrive with lorries and leave. Our ground staff first surveyed the affected areas to understand exactly what was needed, household by household. From that survey we selected the families we could genuinely support, and gave each family bespoke help: what that particular family needed, not a standard parcel.</p>
-      <p>This work is still going on. Our team is still on the ground, still visiting families, still learning what has changed for them since the water went down, and still responding.</p>
-      <p>Donations for this project go directly to the families our ground team is supporting. Please mark your donation "Nepal relief". Updates from the ground are shared in the <a href="#newsletter">newsletter</a> and on the <a href="#videos">videos</a> page.</p>
-      <p><a class="btn" href="#donate">Donate to Nepal relief</a></p>
-      <div class="gallery" style="max-width:none"><div>Ground survey photo</div><div>Family support photo</div><div>Relief distribution photo</div></div>
-    </article>
-
-    <p style="color:var(--ink-2);margin-top:2.5rem">Future projects will be listed here as they begin.</p>
-  </div>
-</section>
-
-<!-- <figure class="video"><iframe src="https://www.youtube.com/embed/ax1ggn1AlIM" title="Kailash Sacred Walks video" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption><a href="https://www.youtube.com/watch?v=ax1ggn1AlIM" target="_blank" rel="noopener">Watch on YouTube</a></figcaption></figure><figure class="video"><iframe src="https://www.youtube.com/embed/9uKrF3Zqxn4" title="Kailash Sacred Walks video" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption><a href="https://www.youtube.com/watch?v=9uKrF3Zqxn4" target="_blank" rel="noopener">Watch on YouTube</a></figcaption></figure><figure class="video"><iframe src="https://www.youtube.com/embed/O4g0dZEtQkY" title="Kailash Sacred Walks video" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption><a href="https://www.youtube.com/watch?v=O4g0dZEtQkY" target="_blank" rel="noopener">Watch on YouTube</a></figcaption></figure><figure class="video"><iframe src="https://www.youtube.com/embed/wc4mD1M9hvo" title="Kailash Sacred Walks video" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption><a href="https://www.youtube.com/watch?v=wc4mD1M9hvo" target="_blank" rel="noopener">Watch on YouTube</a></figcaption></figure><figure class="video"><iframe src="https://www.youtube.com/embed/2qqsFPzdrKU" title="Kailash Sacred Walks video" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption><a href="https://www.youtube.com/watch?v=2qqsFPzdrKU" target="_blank" rel="noopener">Watch on YouTube</a></figcaption></figure><figure class="video"><iframe src="https://www.youtube.com/embed/poQePYJSfQ8" title="Kailash Sacred Walks video" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption><a href="https://www.youtube.com/watch?v=poQePYJSfQ8" target="_blank" rel="noopener">Watch on YouTube</a></figcaption></figure><figure class="video"><iframe src="https://www.youtube.com/embed/lpk7uXpfgWw" title="Kailash Sacred Walks video" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption><a href="https://www.youtube.com/watch?v=lpk7uXpfgWw" target="_blank" rel="noopener">Watch on YouTube</a></figcaption></figure><figure class="video"><iframe src="https://www.youtube.com/embed/aTzg-XjkIDs" title="Kailash Sacred Walks video" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption><a href="https://www.youtube.com/watch?v=aTzg-XjkIDs" target="_blank" rel="noopener">Watch on YouTube</a></figcaption></figure><figure class="video"><iframe src="https://www.youtube.com/embed/YHxRcE4xy8Q" title="Kailash Sacred Walks video" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption><a href="https://www.youtube.com/watch?v=YHxRcE4xy8Q" target="_blank" rel="noopener">Watch on YouTube</a></figcaption></figure> -->
-<section class="page" id="videos">
-  <div class="wrap">
-    <h2>Videos</h2>
-    <p class="lead narrow">Yatras, annadanam and the work in Nepal, filmed by our own devotees.</p>
-    <div class="videos"><figure class="video"><iframe src="https://www.youtube.com/embed/ax1ggn1AlIM" title="Kailash Sacred Walks video" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption><a href="https://www.youtube.com/watch?v=ax1ggn1AlIM" target="_blank" rel="noopener">Watch on YouTube</a></figcaption></figure><figure class="video"><iframe src="https://www.youtube.com/embed/9uKrF3Zqxn4" title="Kailash Sacred Walks video" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption><a href="https://www.youtube.com/watch?v=9uKrF3Zqxn4" target="_blank" rel="noopener">Watch on YouTube</a></figcaption></figure><figure class="video"><iframe src="https://www.youtube.com/embed/O4g0dZEtQkY" title="Kailash Sacred Walks video" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption><a href="https://www.youtube.com/watch?v=O4g0dZEtQkY" target="_blank" rel="noopener">Watch on YouTube</a></figcaption></figure><figure class="video"><iframe src="https://www.youtube.com/embed/wc4mD1M9hvo" title="Kailash Sacred Walks video" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption><a href="https://www.youtube.com/watch?v=wc4mD1M9hvo" target="_blank" rel="noopener">Watch on YouTube</a></figcaption></figure><figure class="video"><iframe src="https://www.youtube.com/embed/2qqsFPzdrKU" title="Kailash Sacred Walks video" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption><a href="https://www.youtube.com/watch?v=2qqsFPzdrKU" target="_blank" rel="noopener">Watch on YouTube</a></figcaption></figure><figure class="video"><iframe src="https://www.youtube.com/embed/poQePYJSfQ8" title="Kailash Sacred Walks video" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption><a href="https://www.youtube.com/watch?v=poQePYJSfQ8" target="_blank" rel="noopener">Watch on YouTube</a></figcaption></figure><figure class="video"><iframe src="https://www.youtube.com/embed/lpk7uXpfgWw" title="Kailash Sacred Walks video" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption><a href="https://www.youtube.com/watch?v=lpk7uXpfgWw" target="_blank" rel="noopener">Watch on YouTube</a></figcaption></figure><figure class="video"><iframe src="https://www.youtube.com/embed/aTzg-XjkIDs" title="Kailash Sacred Walks video" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption><a href="https://www.youtube.com/watch?v=aTzg-XjkIDs" target="_blank" rel="noopener">Watch on YouTube</a></figcaption></figure><figure class="video"><iframe src="https://www.youtube.com/embed/YHxRcE4xy8Q" title="Kailash Sacred Walks video" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption><a href="https://www.youtube.com/watch?v=YHxRcE4xy8Q" target="_blank" rel="noopener">Watch on YouTube</a></figcaption></figure></div>
-    <h3 style="margin-top:2.5rem">Shorts</h3>
-    <div class="shorts"><figure class="video short"><iframe src="https://www.youtube.com/embed/A-TjV2vvmPA" title="Kailash Sacred Walks video" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption><a href="https://www.youtube.com/shorts/A-TjV2vvmPA" target="_blank" rel="noopener">Watch on YouTube</a></figcaption></figure><figure class="video short"><iframe src="https://www.youtube.com/embed/z5BTnDa56es" title="Kailash Sacred Walks video" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption><a href="https://www.youtube.com/shorts/z5BTnDa56es" target="_blank" rel="noopener">Watch on YouTube</a></figcaption></figure><figure class="video short"><iframe src="https://www.youtube.com/embed/CS6W_qAJIDk" title="Kailash Sacred Walks video" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption><a href="https://www.youtube.com/shorts/CS6W_qAJIDk" target="_blank" rel="noopener">Watch on YouTube</a></figcaption></figure></div>
-  </div>
-</section>
-
-<!-- NEWSLETTER -->
-<section class="page" id="newsletter">
-  <div class="wrap narrow">
-    <h2>Newsletter</h2>
-    <p class="lead">News from the kitchens, the mountain and the ground in Nepal. Each issue has its own link you can share.</p>
-
-    <article class="issue" id="issue-2026-09">
-      <time datetime="2026-09">September 2026</time>
-      <h3>Family by family: the Nepal flood relief so far</h3>
-      <p>After the floods our ground team completed a survey of the affected areas before a single parcel was given. From that survey we selected the families we could support fully rather than many families partially, and each is receiving help shaped to its own needs. The work continues and we will report from the ground in every issue until it is done.</p>
-      <div class="share"><button data-share="issue-2026-09">Share this issue</button><button data-copy="issue-2026-09">Copy link</button></div>
-    </article>
-
-    <article class="issue" id="issue-2026-08">
-      <time datetime="2026-08">August 2026</time>
-      <h3>Yatra 2026 returns from Kailash</h3>
-      <p>Our fourth yatra, again through Rasuwagadhi and Gyirong, is complete. Yatris took darshan at Manasarovar, performed annadanam at Yam Dwar, and climbed to the North Face for charan sparsh. Photos and a full account will be added to the <a href="#yatra">yatra page</a>.</p>
-      <div class="share"><button data-share="issue-2026-08">Share this issue</button><button data-copy="issue-2026-08">Copy link</button></div>
-    </article>
-
-    <article class="issue" id="issue-2026-06">
-      <time datetime="2026-06">June 2026</time>
-      <h3>Kit for the prostrating devotees</h3>
-      <p>This year's annadanam at Yam Dwar again included gloves, knee caps, gowns, shoes, beanies and raincoats for the Tibetan devotees performing sashtanga danda pradakshana around the mountain, including children. If you have never seen this form of parikrama, read <a href="#annadanam">what it involves</a>.</p>
-      <div class="share"><button data-share="issue-2026-06">Share this issue</button><button data-copy="issue-2026-06">Copy link</button></div>
-    </article>
-  </div>
-</section>
-
-<!-- DONATE / CONTACT -->
-<section class="page" id="donate">
-  <div class="wrap narrow">
-    <h2>Support the seva</h2>
-    <p class="lead">Every rupee, pound and dollar goes into food, kit, relief and the yatras. There are no salaries and no names on the door.</p>
-    <div class="two">
-      <div>
-        <h3>Donate</h3>
-        <p>Choose what your offering supports, or leave it to the foundation to place where the need is greatest.</p>
-        <dl class="kit">
-          <dt>Annadanam</dt><dd>Kailash, Pashupatinath, Kasi, Thiruvannamalai</dd>
-          <dt>Yam Dwar kit</dt><dd>Gloves, knee caps, gowns, shoes, raincoats</dd>
-          <dt>Nepal relief</dt><dd>Direct support to selected families</dd>
-        </dl>
-        <div class="bank-details" style="margin-top:1.5rem">
-          <h4>Bank transfer (India)</h4>
-          <dl class="kit">
-            <dt>Account Name</dt><dd>Kailash Sacred Walks Foundation</dd>
-            <dt>Account Number</dt><dd>20080200009668</dd>
-            <dt>IFSC Code</dt><dd>FDRL0002008</dd>
-          </dl>
-          <p class="small">Please use the above account details only for donations from Indian accounts.</p>
-        </div>
-      </div>
-      <div>
-        <h3>Contact</h3>
-        <p>For yatra enquiries, volunteering or annadanam sponsorship.</p>
-        <p>Email: <a href="mailto:kailashsacredwalk@gmail.com">kailashsacredwalk@gmail.com</a><br>WhatsApp: <a href="https://wa.me/447506459637" target="_blank" rel="noopener">+44 7506 459637</a></p>
-        <p>YouTube: <a href="https://www.youtube.com/@surarikne" target="_blank" rel="noopener">Kailash Sacred Walks on YouTube</a></p>
-        <p>Kailash Sacred Walks Foundation is incorporated in India. Volunteers serve from India, Nepal, Malaysia, the UK, the USA and Australia.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 </main>
 
 <footer>
   <div class="wrap">
-    <span>Kailash Sacred Walks Foundation · Shivaya Nama</span>
+    <span>Kailash Sacred Walks Foundation &middot; Shivaya Nama</span>
     <span>Anbe Sivam. Love is Shiva. Shivaya Nama.</span>
   </div>
 </footer>
-<div class="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function(){
-  var pages = document.querySelectorAll('.page');
-  var links = document.querySelectorAll('nav a');
-  var nav = document.getElementById('nav');
-  var btn = document.querySelector('.menu-btn');
-  function show(){
-    var h = (location.hash || '#home').slice(1);
-    var target = h.indexOf('issue-') === 0 ? 'newsletter' : (h === 'nepal' ? 'projects' : h);
-    var found = false;
-    pages.forEach(function(p){ var on = p.id === target; p.classList.toggle('active', on); if(on) found = true; });
-    if(!found){ document.getElementById('home').classList.add('active'); target='home'; }
-    links.forEach(function(a){ if(a.getAttribute('href') === '#'+target) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
-    nav.classList.remove('open'); btn.setAttribute('aria-expanded','false');
-    if(h.indexOf('issue-') === 0 || h === 'nepal'){ var el = document.getElementById(h); if(el) el.scrollIntoView(); }
-    else window.scrollTo(0,0);
-  }
-  window.addEventListener('hashchange', show); show();
-  var REG_EMAIL = 'kailashsacredwalk@gmail.com';
-  var reg = document.getElementById('reg');
-  reg.addEventListener('submit', function(e){
-    e.preventDefault();
-    var f = new FormData(reg); var msg = document.getElementById('reg-msg');
-    var missing = ['name','age','phone','why'].filter(function(k){ return !String(f.get(k)||'').trim(); });
-    if(missing.length){ msg.textContent = 'Please fill in every field before sending.'; return; }
-    var body = 'Registration of interest: Kailash Yatra\n\nName: '+f.get('name')+'\nAge: '+f.get('age')+'\nPhone: '+f.get('phone')+'\n\nWhy I want to go to Kailash:\n'+f.get('why')+'\n\nShivaya Nama';
-    location.href = 'mailto:'+REG_EMAIL+'?subject='+encodeURIComponent('Kailash Yatra registration: '+f.get('name'))+'&body='+encodeURIComponent(body);
-    msg.textContent = 'Your email app should open with your registration. If it does not, send the same details to '+REG_EMAIL+'.';
-  });
+  var nav = document.getElementById('nav'), btn = document.querySelector('.menu-btn');
   btn.addEventListener('click', function(){ var o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
 
-  document.querySelectorAll('.tabs [role="tab"]').forEach(function(t){
-    t.addEventListener('click', function(){
-      t.parentNode.querySelectorAll('[role="tab"]').forEach(function(o){
-        var on = o === t; o.setAttribute('aria-selected', on);
-        document.getElementById(o.getAttribute('aria-controls')).hidden = !on;
-      });
-    });
-  });
-
-  var reg2027 = document.getElementById('reg-2027'), reg2027Msg = document.getElementById('reg-2027-msg');
-  reg2027.addEventListener('submit', function(e){
-    e.preventDefault();
-    reg2027.querySelectorAll('.invalid').forEach(function(x){ x.classList.remove('invalid'); });
-    var bad = [];
-    reg2027.querySelectorAll('input[required]:not([type=checkbox]),textarea[required]').forEach(function(x){ if(!x.value.trim()) bad.push(x); });
-    reg2027.querySelectorAll('input[type=checkbox][required]').forEach(function(x){ if(!x.checked) bad.push(x.closest('label')); });
-    ['Passport','Fitness'].forEach(function(n){ if(!reg2027.querySelector('input[name="'+n+'"]:checked')) bad.push(reg2027.querySelector('input[name="'+n+'"]').closest('.opts')); });
-    if(bad.length){ bad.forEach(function(x){ x.classList.add('invalid'); }); bad[0].scrollIntoView({block:'center'}); reg2027Msg.textContent = 'Please complete the highlighted questions.'; return; }
-    var f = new FormData(reg2027), out = {}, order = [];
-    f.forEach(function(v,k){ if(!out[k]){ out[k]=[]; order.push(k); } out[k].push(v); });
-    var body = 'Kailash Yatra 2027: registration of interest\n\n'+order.map(function(k){ return k+':\n'+out[k].join('\n- ')+'\n'; }).join('\n')+'\nShivaya Nama';
-    location.href = 'mailto:'+REG_EMAIL+'?subject='+encodeURIComponent('Yatra 2027 registration: '+out['Name'][0])+'&body='+encodeURIComponent(body);
-    reg2027Msg.textContent = 'Your email app should open with your answers. If it does not, please contact us at '+REG_EMAIL+'.';
-  });
-
-  var toast = document.querySelector('.toast'); var t;
-  function say(m){ toast.textContent = m; toast.classList.add('show'); clearTimeout(t); t = setTimeout(function(){ toast.classList.remove('show'); }, 2200); }
-  function urlFor(id){ return location.href.split('#')[0] + '#' + id; }
-  document.querySelectorAll('[data-share]').forEach(function(b){
-    b.addEventListener('click', function(){
-      var id = b.getAttribute('data-share'); var title = b.closest('.issue').querySelector('h3').textContent;
-      if(navigator.share){ navigator.share({title: title, text: 'Kailash Sacred Walks newsletter: ' + title, url: urlFor(id)}).catch(function(){}); }
-      else { copy(urlFor(id)); }
-    });
-  });
-  document.querySelectorAll('[data-copy]').forEach(function(b){ b.addEventListener('click', function(){ copy(urlFor(b.getAttribute('data-copy'))); }); });
-  function copy(u){
-    if(navigator.clipboard){ navigator.clipboard.writeText(u).then(function(){ say('Link copied'); }, function(){ prompt('Copy this link', u); }); }
-    else { prompt('Copy this link', u); }
+  // Days until the yatra starts in Kathmandu (6 June 2027); stays hidden from that day on.
+  var now = new Date(), box = document.getElementById('countdown');
+  var days = Math.round((Date.UTC(2027, 5, 6) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
+  if(days > 0){
+    box.querySelector('b').textContent = days;
+    box.querySelector('span').textContent = (days === 1 ? 'day' : 'days') + ' to Kathmandu';
+    box.hidden = false;
   }
 })();
 </script>
