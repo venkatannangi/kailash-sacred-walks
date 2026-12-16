@@ -124,6 +124,11 @@ label.opt input{display:inline;width:auto;margin:.25rem 0 0;accent-color:var(--g
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin:1.5rem 0}
 @media (max-width:640px){.gallery{grid-template-columns:1fr 1fr}}
 .gallery div{aspect-ratio:4/3;background:var(--paper-2);border:1px dashed var(--line);display:grid;place-items:center;color:var(--ink-2);font-size:.9rem;text-align:center;padding:.5rem}
+.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;display:block;cursor:zoom-in}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:50;padding:3rem 1.5rem}
+.lightbox.show{display:flex}
+.lightbox img{max-width:100%;max-height:100%;border-radius:4px;cursor:default}
+.lightbox-close{position:absolute;top:.8rem;right:1rem;background:none;border:none;color:#fff;font-size:2.2rem;line-height:1;cursor:pointer;padding:.2rem .6rem}
 form label{display:block;margin-bottom:1rem;font-weight:600;color:var(--navy)}
 form input,form textarea{display:block;width:100%;margin-top:.3rem;padding:.6rem .7rem;font:inherit;font-weight:400;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:4px}
 form input:focus,form textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
@@ -201,10 +206,39 @@ footer .wrap{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap}
       </div>
     </div>
 
-    <h3 style="margin-top:2.5rem">Yatra 2026</h3>
-    <div class="gallery"><div>Manasarovar at dawn</div><div>Yam Dwar, group photo</div><div>North Face charan sparsh</div><div>Drolma La pass</div><div>Nandi Parikrama</div><div>Annadanam at Yam Dwar</div></div>
-    <p class="narrow" style="color:var(--ink-2)">Galleries for 2023, 2024 and 2025 follow the same layout. Photos to be added.</p>
+    <h3 style="margin-top:2.5rem">Yatra photos by year</h3>
+<div class="tabs" role="tablist" aria-label="Yatra photos by year">
+      <button role="tab" aria-selected="false" aria-controls="it-y2018" id="tab-y2018">2018</button>
+      <button role="tab" aria-selected="false" aria-controls="it-y2019" id="tab-y2019">2019</button>
+      <button role="tab" aria-selected="false" aria-controls="it-y2023" id="tab-y2023">2023</button>
+      <button role="tab" aria-selected="false" aria-controls="it-y2024" id="tab-y2024">2024</button>
+      <button role="tab" aria-selected="false" aria-controls="it-y2025" id="tab-y2025">2025</button>
+      <button role="tab" aria-selected="true" aria-controls="it-y2026" id="tab-y2026">2026</button>
+    </div>
 
+    <div role="tabpanel" id="it-y2018" aria-labelledby="tab-y2018" hidden>
+      <div class="gallery"><img src="images/2018/20250904_143658.jpg" alt="Kailash Yatra 2018 photo" loading="lazy"><img src="images/2018/D60A0613_1.JPG" alt="Kailash Yatra 2018 photo" loading="lazy"><img src="images/2018/D60A0656_1.JPG" alt="Kailash Yatra 2018 photo" loading="lazy"><img src="images/2018/D60A0665_1.JPG" alt="Kailash Yatra 2018 photo" loading="lazy"><img src="images/2018/D60A0740_1.JPG" alt="Kailash Yatra 2018 photo" loading="lazy"><img src="images/2018/D60A1472-EDIT.jpg" alt="Kailash Yatra 2018 photo" loading="lazy"><img src="images/2018/D60A1492-EDIT.jpg" alt="Kailash Yatra 2018 photo" loading="lazy"><img src="images/2018/D60A1500~2-EDIT.jpg" alt="Kailash Yatra 2018 photo" loading="lazy"><img src="images/2018/D60A1504.CR2.jpg" alt="Kailash Yatra 2018 photo" loading="lazy"></div>
+    </div>
+
+    <div role="tabpanel" id="it-y2019" aria-labelledby="tab-y2019" hidden>
+      <div class="gallery"><img src="images/2019/D60A1491-EFFECTS.jpg" alt="Kailash Yatra 2019 photo" loading="lazy"><img src="images/2019/D60A1505-EDIT.jpg" alt="Kailash Yatra 2019 photo" loading="lazy"><img src="images/2019/IMG-20240901-WA0119.jpg" alt="Kailash Yatra 2019 photo" loading="lazy"><img src="images/2019/IMG-20240901-WA0124 (1).jpg" alt="Kailash Yatra 2019 photo" loading="lazy"><img src="images/2019/IMG-20240901-WA0124.jpg" alt="Kailash Yatra 2019 photo" loading="lazy"><img src="images/2019/WhatsApp Image 2022-12-22 at 18.39.34.jpeg" alt="Kailash Yatra 2019 photo" loading="lazy"><img src="images/2019/WhatsApp Image 2026-12-15 at 05.53.55.jpeg" alt="Kailash Yatra 2019 photo" loading="lazy"><img src="images/2019/WhatsApp Image 2026-12-15 at 05.59.58.jpeg" alt="Kailash Yatra 2019 photo" loading="lazy"></div>
+    </div>
+
+    <div role="tabpanel" id="it-y2023" aria-labelledby="tab-y2023" hidden>
+      <div class="gallery"><img src="images/2023/IMG-20230820-WA0024.jpg" alt="Kailash Yatra 2023 photo" loading="lazy"><img src="images/2023/IMG-20230919-WA0055.jpg" alt="Kailash Yatra 2023 photo" loading="lazy"><img src="images/2023/IMG-20231118-WA0002.jpg" alt="Kailash Yatra 2023 photo" loading="lazy"><img src="images/2023/IMG-20240419-WA0022.jpg" alt="Kailash Yatra 2023 photo" loading="lazy"><img src="images/2023/IMG-20240504-WA0006.jpg" alt="Kailash Yatra 2023 photo" loading="lazy"><img src="images/2023/IMG-20240716-WA0023.jpg" alt="Kailash Yatra 2023 photo" loading="lazy"><img src="images/2023/IMG-20240731-WA0007.jpg" alt="Kailash Yatra 2023 photo" loading="lazy"><img src="images/2023/IMG-20240731-WA0033.jpg" alt="Kailash Yatra 2023 photo" loading="lazy"></div>
+    </div>
+
+    <div role="tabpanel" id="it-y2024" aria-labelledby="tab-y2024" hidden>
+      <div class="gallery"><img src="images/2024/20240728_192306.jpg" alt="Kailash Yatra 2024 photo" loading="lazy"><img src="images/2024/20240730_182101.jpg" alt="Kailash Yatra 2024 photo" loading="lazy"><img src="images/2024/IMG-20240504-WA0005.jpg" alt="Kailash Yatra 2024 photo" loading="lazy"><img src="images/2024/IMG-20240504-WA0006.jpg" alt="Kailash Yatra 2024 photo" loading="lazy"><img src="images/2024/IMG-20240728-WA0050.jpg" alt="Kailash Yatra 2024 photo" loading="lazy"><img src="images/2024/IMG-20240731-WA0007.jpg" alt="Kailash Yatra 2024 photo" loading="lazy"><img src="images/2024/IMG-20240731-WA0009.jpg" alt="Kailash Yatra 2024 photo" loading="lazy"><img src="images/2024/IMG-20240806-WA0073.jpg" alt="Kailash Yatra 2024 photo" loading="lazy"><img src="images/2024/IMG-20240806-WA0075.jpg" alt="Kailash Yatra 2024 photo" loading="lazy"></div>
+    </div>
+
+    <div role="tabpanel" id="it-y2025" aria-labelledby="tab-y2025" hidden>
+      <div class="gallery"><img src="images/2025/20240730_182101.jpg" alt="Kailash Yatra 2025 photo" loading="lazy"><img src="images/2025/IMG-20240901-WA0051.jpg" alt="Kailash Yatra 2025 photo" loading="lazy"><img src="images/2025/IMG-20240901-WA0053.jpg" alt="Kailash Yatra 2025 photo" loading="lazy"><img src="images/2025/IMG-20240901-WA0061.jpg" alt="Kailash Yatra 2025 photo" loading="lazy"><img src="images/2025/IMG-20240901-WA0076.jpg" alt="Kailash Yatra 2025 photo" loading="lazy"><img src="images/2025/IMG-20240901-WA0100.jpg" alt="Kailash Yatra 2025 photo" loading="lazy"></div>
+    </div>
+
+    <div role="tabpanel" id="it-y2026" aria-labelledby="tab-y2026">
+      <div class="gallery"><img src="images/2026/20240728_192321.jpg" alt="Kailash Yatra 2026 photo" loading="lazy"><img src="images/2026/IMG-20180903-WA0093.jpg" alt="Kailash Yatra 2026 photo" loading="lazy"><img src="images/2026/IMG-20230725-WA0026.jpg" alt="Kailash Yatra 2026 photo" loading="lazy"><img src="images/2026/IMG-20230919-WA0056.jpg" alt="Kailash Yatra 2026 photo" loading="lazy"><img src="images/2026/IMG-20230919-WA0057.jpg" alt="Kailash Yatra 2026 photo" loading="lazy"><img src="images/2026/IMG-20240731-WA0033.jpg" alt="Kailash Yatra 2026 photo" loading="lazy"><img src="images/2026/IMG-20240806-WA0075.jpg" alt="Kailash Yatra 2026 photo" loading="lazy"><img src="images/2026/IMG-20240806-WA0081.jpg" alt="Kailash Yatra 2026 photo" loading="lazy"><img src="images/2026/IMG-20240901-WA0103.jpg" alt="Kailash Yatra 2026 photo" loading="lazy"><img src="images/2026/IMG-20240901-WA0121 (1).jpg" alt="Kailash Yatra 2026 photo" loading="lazy"><img src="images/2026/IMG-20240901-WA0121.jpg" alt="Kailash Yatra 2026 photo" loading="lazy"><img src="images/2026/IMG-20240901-WA0124 (1).jpg" alt="Kailash Yatra 2026 photo" loading="lazy"><img src="images/2026/IMG-20240901-WA0124 (2).jpg" alt="Kailash Yatra 2026 photo" loading="lazy"><img src="images/2026/IMG-20240901-WA0124.jpg" alt="Kailash Yatra 2026 photo" loading="lazy"><img src="images/2026/IMG-20240901-WA0150.jpg" alt="Kailash Yatra 2026 photo" loading="lazy"><img src="images/2026/Image_05.53.30.jpeg" alt="Kailash Yatra 2026 photo" loading="lazy"><img src="images/2026/image_05.53.55.jpeg" alt="Kailash Yatra 2026 photo" loading="lazy"></div>
+    </div>
     <div class="two" style="margin-top:2.5rem">
       <div>
         <h3>Who the yatra is for</h3>
@@ -220,10 +254,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap}
           <label>Age<input name="age" type="number" min="12" max="90" required></label>
           <label>Phone number (with country code)<input name="phone" type="tel" required autocomplete="tel"></label>
           <label>Why do you want to go to Kailash?<textarea name="why" rows="5" required></textarea></label>
-          <p class="small">On sending, your details open in your email app addressed to the foundation. We will call you to talk before confirming a place.</p>
+          <p class="small">We will call you to talk before confirming a place.</p>
           <button class="btn" type="submit">Send my registration</button>
           <p class="small" id="reg-msg" role="status"></p>
         </form>
+        <div class="notice narrow" id="reg-success" hidden>
+          <p style="margin:0">Thank you for registering! We will get in touch with you soon.</p>
+        </div>
       </div>
     </div>
     <div class="notice narrow">
@@ -240,10 +277,38 @@ footer .wrap{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap}
   </div>
 </footer>
 
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="lightbox-close" aria-label="Close">&times;</button>
+  <img src="" alt="">
+</div>
+
 <script>
 (function(){
   var nav = document.getElementById('nav'), btn = document.querySelector('.menu-btn');
   btn.addEventListener('click', function(){ var o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
+
+  document.querySelectorAll('.tabs [role="tab"]').forEach(function(t){
+    t.addEventListener('click', function(){
+      t.parentNode.querySelectorAll('[role="tab"]').forEach(function(o){
+        var on = o === t; o.setAttribute('aria-selected', on);
+        document.getElementById(o.getAttribute('aria-controls')).hidden = !on;
+      });
+    });
+  });
+
+  var lightbox = document.getElementById('lightbox');
+  var lightboxImg = lightbox.querySelector('img');
+  function openLightbox(img){ lightboxImg.src = img.src; lightboxImg.alt = img.alt; lightbox.classList.add('show'); }
+  function closeLightbox(){ lightbox.classList.remove('show'); lightboxImg.src = ''; }
+  document.querySelectorAll('.gallery img').forEach(function(img){
+    img.setAttribute('tabindex', '0');
+    img.setAttribute('role', 'button');
+    img.addEventListener('click', function(){ openLightbox(img); });
+    img.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openLightbox(img); } });
+  });
+  lightbox.addEventListener('click', function(e){ if(e.target === lightbox) closeLightbox(); });
+  lightbox.querySelector('.lightbox-close').addEventListener('click', closeLightbox);
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeLightbox(); });
 
   var REG_EMAIL = 'kailashsacredwalk@gmail.com';
   var WEB3FORMS_ACCESS_KEY = '4974389c-1650-4d2c-9cd2-f92fa0437b09';
@@ -269,7 +334,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap}
     .catch(function(){ return { success: false }; })
     .then(function(data){
       submitBtn.disabled = false;
-      if(data.success){ msg.textContent = 'Thank you for registering! We will get in touch with you soon.'; reg.reset(); }
+      if(data.success){ reg.hidden = true; document.getElementById('reg-success').hidden = false; }
       else { msg.textContent = 'Something went wrong sending your registration. Please email us directly at '+REG_EMAIL+'.'; }
     });
   });
