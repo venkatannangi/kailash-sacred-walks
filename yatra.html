@@ -215,6 +215,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap}
       <div>
         <h3>Register your interest</h3>
         <form id="reg" novalidate>
+          <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
           <label>Full name<input name="name" type="text" required autocomplete="name"></label>
           <label>Age<input name="age" type="number" min="12" max="90" required></label>
           <label>Phone number (with country code)<input name="phone" type="tel" required autocomplete="tel"></label>
@@ -245,15 +246,32 @@ footer .wrap{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap}
   btn.addEventListener('click', function(){ var o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
 
   var REG_EMAIL = 'kailashsacredwalk@gmail.com';
+  var WEB3FORMS_ACCESS_KEY = '4974389c-1650-4d2c-9cd2-f92fa0437b09';
   var reg = document.getElementById('reg');
   reg.addEventListener('submit', function(e){
     e.preventDefault();
     var f = new FormData(reg); var msg = document.getElementById('reg-msg');
     var missing = ['name','age','phone','why'].filter(function(k){ return !String(f.get(k)||'').trim(); });
     if(missing.length){ msg.textContent = 'Please fill in every field before sending.'; return; }
-    var body = 'Registration of interest: Kailash Yatra\n\nName: '+f.get('name')+'\nAge: '+f.get('age')+'\nPhone: '+f.get('phone')+'\n\nWhy I want to go to Kailash:\n'+f.get('why')+'\n\nShivaya Nama';
-    location.href = 'mailto:'+REG_EMAIL+'?subject='+encodeURIComponent('Kailash Yatra registration: '+f.get('name'))+'&body='+encodeURIComponent(body);
-    msg.textContent = 'Your email app should open with your registration. If it does not, send the same details to '+REG_EMAIL+'.';
+    var submitBtn = reg.querySelector('button[type=submit]');
+    submitBtn.disabled = true; msg.textContent = 'Sending...';
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        access_key: WEB3FORMS_ACCESS_KEY,
+        subject: 'Kailash Yatra registration: ' + f.get('name'),
+        from_name: 'Kailash Sacred Walks website',
+        botcheck: f.get('botcheck') || '',
+        Name: f.get('name'), Age: f.get('age'), Phone: f.get('phone'), 'Why Kailash': f.get('why')
+      })
+    }).then(function(r){ return r.json(); })
+    .catch(function(){ return { success: false }; })
+    .then(function(data){
+      submitBtn.disabled = false;
+      if(data.success){ msg.textContent = 'Thank you for registering! We will get in touch with you soon.'; reg.reset(); }
+      else { msg.textContent = 'Something went wrong sending your registration. Please email us directly at '+REG_EMAIL+'.'; }
+    });
   });
 })();
 </script>

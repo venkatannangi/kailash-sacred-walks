@@ -214,6 +214,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap}
     </div>
 
     <form id="reg-2027" class="screen narrow" novalidate>
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
       <fieldset>
         <legend><span>1</span> About you</legend>
         <label>Full name<input name="Name" type="text" required autocomplete="name"></label>
@@ -297,6 +298,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap}
   });
 
   var REG_EMAIL = 'kailashsacredwalk@gmail.com';
+  var WEB3FORMS_ACCESS_KEY = '4974389c-1650-4d2c-9cd2-f92fa0437b09';
   var reg2027 = document.getElementById('reg-2027'), reg2027Msg = document.getElementById('reg-2027-msg');
   reg2027.addEventListener('submit', function(e){
     e.preventDefault();
@@ -308,9 +310,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap}
     if(bad.length){ bad.forEach(function(x){ x.classList.add('invalid'); }); bad[0].scrollIntoView({block:'center'}); reg2027Msg.textContent = 'Please complete the highlighted questions.'; return; }
     var f = new FormData(reg2027), out = {}, order = [];
     f.forEach(function(v,k){ if(!out[k]){ out[k]=[]; order.push(k); } out[k].push(v); });
-    var body = 'Kailash Yatra 2027: registration of interest\n\n'+order.map(function(k){ return k+':\n'+out[k].join('\n- ')+'\n'; }).join('\n')+'\nShivaya Nama';
-    location.href = 'mailto:'+REG_EMAIL+'?subject='+encodeURIComponent('Yatra 2027 registration: '+out['Name'][0])+'&body='+encodeURIComponent(body);
-    reg2027Msg.textContent = 'Your email app should open with your answers. If it does not, please contact us at '+REG_EMAIL+'.';
+    var submitBtn = reg2027.querySelector('button[type=submit]');
+    submitBtn.disabled = true; reg2027Msg.textContent = 'Sending...';
+    var payload = {
+      access_key: WEB3FORMS_ACCESS_KEY,
+      subject: 'Yatra 2027 registration: ' + (out['Name'] ? out['Name'][0] : ''),
+      from_name: 'Kailash Sacred Walks website'
+    };
+    Object.keys(out).forEach(function(k){ payload[k] = out[k].join(', '); });
+    if(out['Email']) payload.replyto = out['Email'][0];
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function(r){ return r.json(); })
+    .catch(function(){ return { success: false }; })
+    .then(function(data){
+      submitBtn.disabled = false;
+      if(data.success){ reg2027Msg.textContent = 'Thank you for registering! We will get in touch with you soon.'; reg2027.reset(); }
+      else { reg2027Msg.textContent = 'Something went wrong sending your registration. Please email us directly at '+REG_EMAIL+'.'; }
+    });
   });
 })();
 </script>
