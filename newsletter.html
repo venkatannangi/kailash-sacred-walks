@@ -191,6 +191,13 @@ nav a.nav-cta{background:var(--gold);color:#fff;padding:.4rem 1rem;border-radius
 .film-feature{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:2.5rem;align-items:center;margin:3rem 0 1rem;padding:2.2rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .film-feature .film{margin:0}
 @media (max-width:760px){.film-feature{grid-template-columns:1fr;gap:1.5rem}.film-feature .film{margin:0 auto;width:100%}}
+
+/* lightbox */
+.photo-lead img,.photos img{cursor:zoom-in}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:50;padding:3rem 1.5rem}
+.lightbox.show{display:flex}
+.lightbox img{max-width:100%;max-height:100%;border-radius:4px;cursor:default}
+.lightbox-close{position:absolute;top:.8rem;right:1rem;background:none;border:none;color:#fff;font-size:2.2rem;line-height:1;cursor:pointer;padding:.2rem .6rem}
 </style>
 </head>
 <body>
@@ -227,11 +234,11 @@ nav a.nav-cta{background:var(--gold);color:#fff;padding:.4rem 1rem;border-radius
       <p>Since the August 2026 flash floods, our ground team in Nepal has completed relief for <strong>240 flood-affected people</strong>. Each received what their household needed most: mattresses, down jackets for adults and children, sanitary pads, toothpaste and toothbrushes, and other daily essentials.</p>
       <p>Among those who lost the most are the families of <strong>60 drivers who lost their lives</strong> in the disaster. We have given each of these families cash support and household provisions.</p>
       <div class="photos">
-        <figure><a href="images/nepal-relief/mattresses-loading.jpg" target="_blank" rel="noopener"><img src="images/nepal-relief/mattresses-loading.jpg" alt="A truck loaded high with mattresses and bedding for flood-affected families" loading="lazy"></a><figcaption>Mattresses on their way</figcaption></figure>
-        <figure><a href="images/nepal-relief/families-kathmandu.jpg" target="_blank" rel="noopener"><img src="images/nepal-relief/families-kathmandu.jpg" alt="Flood-affected families, including many children, gathered with the Nepal Flood Relief banner" loading="lazy"></a><figcaption>Families we are supporting</figcaption></figure>
-        <figure><a href="images/nepal-relief/provisions-night-distribution.jpg" target="_blank" rel="noopener"><img src="images/nepal-relief/provisions-night-distribution.jpg" alt="Women holding the foundation banner behind sacks of rice and provisions at night" loading="lazy"></a><figcaption>Provisions for bereaved families</figcaption></figure>
+        <figure><img src="images/nepal-relief/mattresses-loading.jpg" alt="A truck loaded high with mattresses and bedding for flood-affected families" loading="lazy"><figcaption>Mattresses on their way</figcaption></figure>
+        <figure><img src="images/nepal-relief/families-kathmandu.jpg" alt="Flood-affected families, including many children, gathered with the Nepal Flood Relief banner" loading="lazy"><figcaption>Families we are supporting</figcaption></figure>
+        <figure><img src="images/nepal-relief/provisions-night-distribution.jpg" alt="Women holding the foundation banner behind sacks of rice and provisions at night" loading="lazy"><figcaption>Provisions for bereaved families</figcaption></figure>
       </div>
-      <figure class="film"><iframe src="https://www.youtube.com/embed/jAEj7TWgNsA" title="Nepal flood relief" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption>Watch: Nepal flood relief &middot; <a href="https://www.youtube.com/watch?v=jAEj7TWgNsA" target="_blank" rel="noopener">Watch on YouTube</a></figcaption></figure>
+      <figure class="film short"><iframe src="https://www.youtube.com/embed/djmKBIg5lJY" title="Kailash annadanam" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption>Watch: Kailash annadanam &middot; <a href="https://www.youtube.com/shorts/djmKBIg5lJY" target="_blank" rel="noopener">Watch on YouTube</a></figcaption></figure>
       <p>We have not stopped. The impact is huge and these families need all your support. Every donation marked "Nepal relief" goes directly to the families our team is working with. <a href="projects.html#nepal">Read more about the project</a> or <a href="donate.html">donate</a>.</p>
       <div class="share"><button data-share="issue-2026-12">Share this issue</button><button data-copy="issue-2026-12">Copy link</button></div>
     </article>
@@ -267,10 +274,28 @@ nav a.nav-cta{background:var(--gold);color:#fff;padding:.4rem 1rem;border-radius
   </div>
 </footer>
 <div class="toast" role="status" aria-live="polite"></div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="lightbox-close" aria-label="Close">&times;</button>
+  <img src="" alt="">
+</div>
 <script>
 (function(){
   var nav = document.getElementById('nav'), btn = document.querySelector('.menu-btn');
   btn.addEventListener('click', function(){ var o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
+
+  var lightbox = document.getElementById('lightbox');
+  var lightboxImg = lightbox.querySelector('img');
+  function openLightbox(img){ lightboxImg.src = img.src; lightboxImg.alt = img.alt; lightbox.classList.add('show'); }
+  function closeLightbox(){ lightbox.classList.remove('show'); lightboxImg.src = ''; }
+  document.querySelectorAll('.photo-lead img,.photos img').forEach(function(img){
+    img.setAttribute('tabindex', '0');
+    img.setAttribute('role', 'button');
+    img.addEventListener('click', function(){ openLightbox(img); });
+    img.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openLightbox(img); } });
+  });
+  lightbox.addEventListener('click', function(e){ if(e.target === lightbox) closeLightbox(); });
+  lightbox.querySelector('.lightbox-close').addEventListener('click', closeLightbox);
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeLightbox(); });
 
   var toast = document.querySelector('.toast'); var t;
   function say(m){ toast.textContent = m; toast.classList.add('show'); clearTimeout(t); t = setTimeout(function(){ toast.classList.remove('show'); }, 2200); }
