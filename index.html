@@ -175,6 +175,16 @@ dl.kit dd{margin:0}
 footer{border-top:1px solid var(--line);padding:2.5rem 0;color:var(--ink-2);font-size:.95rem}
 footer .wrap{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap}
 .todo{color:var(--gold);font-weight:600}
+
+/* featured videos */
+.film{margin:1.5rem 0}
+.film iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000;border-radius:4px}
+.film.short{max-width:300px}
+.film.short iframe{aspect-ratio:9/16}
+.film figcaption{font-size:.9rem;color:var(--ink-2);margin-top:.35rem}
+.film-feature{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:2.5rem;align-items:center;margin:3rem 0 1rem;padding:2.2rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.film-feature .film{margin:0}
+@media (max-width:760px){.film-feature{grid-template-columns:1fr;gap:1.5rem}.film-feature .film{margin:0 auto;width:100%}}
 </style>
 </head>
 <body>
@@ -234,6 +244,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap}
           <li>Zuthulpuk &middot; Darchen</li>
         </ol>
       </div>
+    </section>
+  </div>
+  <div class="wrap">
+    <section class="film-feature" aria-labelledby="annadanam-video-title">
+      <div>
+        <p class="kicker">Seva at the mountain</p>
+        <h2 id="annadanam-video-title">Annadanam at Kailash</h2>
+        <p>Food, chocolates and juice for yatris at Yam Dwar, and the kit that carries the Tibetan devotees through their full body-length prostration around the mountain. <a href="annadanam.html">How we serve</a></p>
+      </div>
+      <figure class="film short">
+        <iframe src="https://www.youtube.com/embed/djmKBIg5lJY" title="Annadanam at Kailash" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <figcaption>Watch: Annadanam at Kailash &middot; <a href="https://www.youtube.com/shorts/djmKBIg5lJY" target="_blank" rel="noopener">Watch on YouTube</a></figcaption>
+      </figure>
     </section>
   </div>
   <svg class="path" viewBox="0 0 360 40" aria-hidden="true"><path d="M2 32 C60 32 70 8 120 12 S180 34 230 28 S300 6 358 10" fill="none" stroke="var(--gold)" stroke-width="2"/></svg>

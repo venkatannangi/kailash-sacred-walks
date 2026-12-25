@@ -155,6 +155,16 @@ dl.kit dd{margin:0}
 footer{border-top:1px solid var(--line);padding:2.5rem 0;color:var(--ink-2);font-size:.95rem}
 footer .wrap{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap}
 .todo{color:var(--gold);font-weight:600}
+
+/* featured videos */
+.film{margin:1.5rem 0}
+.film iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000;border-radius:4px}
+.film.short{max-width:300px}
+.film.short iframe{aspect-ratio:9/16}
+.film figcaption{font-size:.9rem;color:var(--ink-2);margin-top:.35rem}
+.film-feature{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:2.5rem;align-items:center;margin:3rem 0 1rem;padding:2.2rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.film-feature .film{margin:0}
+@media (max-width:760px){.film-feature{grid-template-columns:1fr;gap:1.5rem}.film-feature .film{margin:0 auto;width:100%}}
 </style>
 </head>
 <body>
@@ -191,6 +201,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap}
       <p>Donations for this project go directly to the families our ground team is supporting. Please mark your donation "Nepal relief". Updates from the ground are shared in the <a href="newsletter.html">newsletter</a> and on the <a href="videos.html">videos</a> page.</p>
       <p><a class="btn" href="donate.html">Donate to Nepal relief</a></p>
       <div class="gallery" style="max-width:none"><div>Ground survey photo</div><div>Family support photo</div><div>Relief distribution photo</div></div>
+      <figure class="film"><iframe src="https://www.youtube.com/embed/jAEj7TWgNsA" title="Nepal flood relief" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption>Watch: Nepal flood relief &middot; <a href="https://www.youtube.com/watch?v=jAEj7TWgNsA" target="_blank" rel="noopener">Watch on YouTube</a></figcaption></figure>
     </article>
 
     <p style="color:var(--ink-2);margin-top:2.5rem">Future projects will be listed here as they begin.</p>
